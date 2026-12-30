@@ -1,0 +1,442 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Onboarding — Bill Easierzz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c4ae83b5ddfc692b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#12355B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#12355B',
+        'amber': '#F2A900',
+        'on-amber': '#101828',
+        'amber-container': '#FFF4D6',
+        'on-amber-container': '#8A5A00',
+        'background': '#F7F8FA',
+        'on-background': '#101828',
+        'surface': '#FFFFFF',
+        'on-surface': '#101828',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#F0F2F5',
+        'surface-container-high': '#E4E7EC',
+        'muted': '#475467',
+        'outline': '#D0D5DD',
+        'outline-strong': '#98A2B3',
+        'success': '#1B7F3B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#135D2B',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF4D6',
+        'on-warning-container': '#8A5A00',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE4E2',
+        'on-error-container': '#912018',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'tamil-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-surface border-b border-outline sticky top-0 z-10">
+    <div class="max-w-xl mx-auto px-lg min-h-[64px] flex items-center justify-between gap-md">
+      <a href="../landing/LandingPage.html" class="flex items-center gap-sm min-h-[48px] rounded focus:outline-none focus:ring-2 focus:ring-primary">
+        <div class="w-3xl h-3xl rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M8 8H14M8 12H11" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <circle cx="17" cy="17" r="5" fill="#F2A900"></circle>
+            <path d="M14.8 17L16.3 18.5L19.5 15.3" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <span class="font-headline text-title-lg text-primary">Bill Easierzz</span>
+      </a>
+      <button type="button" onclick="toggleLang()" class="inline-flex items-center gap-xs min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface font-label text-label-md hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary">
+        <i data-lucide="languages" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+        <span id="langLabel">தமிழ்</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-xl w-full mx-auto px-lg py-2xl flex flex-col gap-xl">
+    <!-- Preview Step Switcher -->
+    <nav aria-label="Setup steps" class="grid grid-cols-2 sm:grid-cols-4 gap-xs bg-surface-container p-xs rounded-md border border-outline">
+      <button type="button" onclick="showView(&#39;signin&#39;)" id="tab-signin" class="min-h-[48px] px-sm rounded font-label text-label-md bg-surface text-primary border border-outline" data-i18n="tabSignIn">Sign in</button>
+      <button type="button" onclick="showView(&#39;step1&#39;)" id="tab-step1" class="min-h-[48px] px-sm rounded font-label text-label-md text-muted" data-i18n="tabStep1">1. Business</button>
+      <button type="button" onclick="showView(&#39;step2&#39;)" id="tab-step2" class="min-h-[48px] px-sm rounded font-label text-label-md text-muted" data-i18n="tabStep2">2. Vehicle</button>
+      <button type="button" onclick="showView(&#39;step3&#39;)" id="tab-step3" class="min-h-[48px] px-sm rounded font-label text-label-md text-muted" data-i18n="tabStep3">3. Customer</button>
+    </nav>
+
+    <!-- SIGN IN VIEW -->
+    <section id="view-signin" class="bg-surface border border-outline rounded-md p-2xl flex flex-col gap-lg">
+      <div>
+        <h1 class="font-headline text-headline-md text-on-surface" data-i18n="signInTitle">Sign in to your business</h1>
+        <p class="text-body-md text-muted mt-xs" data-i18n="signInSub">One login per business. No password to remember.</p>
+      </div>
+
+      <!-- Google Sign In -->
+      <button type="button" onclick="showView(&#39;step1&#39;)" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-lg rounded border border-outline-strong bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <clipPath id="chrome-icon-clip">
+              <circle cx="12" cy="12" r="11"></circle>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#chrome-icon-clip)">
+            <path d="M0 2.5L7.5 14.6L10.5 24H0V2.5Z" fill="#34A853"></path>
+            <path d="M0 0H24V6.8H12L7.5 14.6L0 2.5V0Z" fill="#EA4335"></path>
+            <path d="M12 6.8H24V24H10.5L16.5 14.6L12 6.8Z" fill="#FBBC05"></path>
+          </g>
+          <circle cx="12" cy="12" r="5.2" fill="#FFFFFF"></circle>
+          <circle cx="12" cy="12" r="4" fill="#4285F4"></circle>
+        </svg>
+        <span data-i18n="googleBtn">Continue with Google</span>
+      </button>
+
+      <div class="flex items-center gap-md text-label-md text-muted">
+        <span class="flex-1 h-px bg-outline"></span>
+        <span data-i18n="or">or</span>
+        <span class="flex-1 h-px bg-outline"></span>
+      </div>
+
+      <!-- Email Step 1: Enter Email -->
+      <div id="email-entry-box" class="flex flex-col gap-lg">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-i18n="emailLabel">Email address</span>
+          <input id="emailInput" type="email" value="murugan.earthmovers@example.com" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md focus:outline-none focus:ring-2 focus:ring-primary">
+        </label>
+
+        <button type="button" onclick="openOtpStep()" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-2xl rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+          <i data-lucide="mail" class="w-5 h-5" aria-hidden="true"></i>
+          <span data-i18n="sendCode">Send 6-digit email code</span>
+        </button>
+      </div>
+
+      <!-- Email Step 2: Enter 6-Digit Code -->
+      <div id="otp-entry-box" hidden class="bg-surface-container-low border border-outline rounded-md p-lg flex flex-col gap-lg">
+        <div class="flex items-start justify-between gap-sm">
+          <div>
+            <p class="font-label text-label-lg text-on-surface" data-i18n="otpSentTitle">Enter 6-digit code</p>
+            <p class="text-body-md text-muted mt-xs">
+              <span data-i18n="otpSentTo">Sent to</span>
+              <span id="otpEmailPreview" class="font-label text-on-surface break-all">murugan.earthmovers@example.com</span>
+            </p>
+          </div>
+          <button type="button" onclick="closeOtpStep()" class="min-h-[48px] px-sm text-label-md font-label text-primary underline shrink-0" data-i18n="changeEmail">Change</button>
+        </div>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-i18n="otpInputLabel">6-digit email code</span>
+          <input type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" value="482910" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-headline-md font-headline tracking-widest text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-primary">
+        </label>
+
+        <div class="flex flex-col sm:flex-row gap-md">
+          <button type="button" onclick="showView(&#39;step1&#39;)" class="flex-1 inline-flex items-center justify-center gap-sm min-h-[48px] px-2xl rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">
+            <i data-lucide="check" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-i18n="verifyCode">Verify &amp; continue</span>
+          </button>
+          <button type="button" onclick="resendOtp()" id="resendBtn" class="min-h-[48px] px-lg rounded border border-outline-strong bg-surface text-on-surface font-label text-label-md hover:bg-surface-container-low" data-i18n="resendCode">Resend code</button>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-sm pt-sm border-t border-outline text-label-md text-muted">
+        <i data-lucide="shield-check" class="w-5 h-5 text-success shrink-0 mt-0.5" aria-hidden="true"></i>
+        <span data-i18n="signInTrust">Your records and bills stay private to your business account.</span>
+      </div>
+    </section>
+
+    <!-- ONBOARDING STEP 1: BUSINESS -->
+    <section id="view-step1" hidden class="bg-surface border border-outline rounded-md p-2xl flex flex-col gap-lg">
+      <div class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-primary" data-i18n="step1Of3">Step 1 of 3</span>
+          <span class="text-label-md text-muted" data-i18n="step1Tag">Business</span>
+        </div>
+        <div class="grid grid-cols-3 gap-xs" aria-hidden="true">
+          <div class="h-1.5 rounded-full bg-primary"></div>
+          <div class="h-1.5 rounded-full bg-surface-container-high"></div>
+          <div class="h-1.5 rounded-full bg-surface-container-high"></div>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="font-headline text-headline-md text-on-surface" data-i18n="bizTitle">Your business details</h1>
+        <p class="text-body-md text-muted mt-xs" data-i18n="bizSub">Printed at the top of your A4 bills and WhatsApp summaries.</p>
+      </div>
+
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md text-on-surface" data-i18n="bizNameLabel">Business name (shown on bills)</span>
+        <input type="text" value="Murugan Earth Movers" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md focus:outline-none focus:ring-2 focus:ring-primary">
+      </label>
+
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md text-on-surface" data-i18n="phoneLabel">Phone number</span>
+        <input type="tel" inputmode="numeric" value="+91 98400 12345" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary">
+      </label>
+
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md text-on-surface" data-i18n="langPrefLabel">App &amp; bill language</span>
+        <select class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md focus:outline-none focus:ring-2 focus:ring-primary">
+          <option value="en">English</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="both">English + தமிழ்</option>
+        </select>
+      </label>
+
+      <button type="button" onclick="showView(&#39;step2&#39;)" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-2xl rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">
+        <span data-i18n="nextVehicle">Next: Add first vehicle</span>
+        <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </section>
+
+    <!-- ONBOARDING STEP 2: FIRST VEHICLE & RATE -->
+    <section id="view-step2" hidden class="bg-surface border border-outline rounded-md p-2xl flex flex-col gap-lg">
+      <div class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-primary" data-i18n="step2Of3">Step 2 of 3</span>
+          <span class="text-label-md text-muted" data-i18n="step2Tag">Vehicle &amp; rate</span>
+        </div>
+        <div class="grid grid-cols-3 gap-xs" aria-hidden="true">
+          <div class="h-1.5 rounded-full bg-primary"></div>
+          <div class="h-1.5 rounded-full bg-primary"></div>
+          <div class="h-1.5 rounded-full bg-surface-container-high"></div>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="font-headline text-headline-md text-on-surface" data-i18n="vehTitle">Add your first vehicle</h1>
+        <p class="text-body-md text-muted mt-xs" data-i18n="vehSub">Used to calculate bills automatically. You can add more later.</p>
+      </div>
+
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md text-on-surface" data-i18n="vehNameLabel">Vehicle name &amp; number</span>
+        <input type="text" value="JCB 3DX TN 00 AB 1234" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md focus:outline-none focus:ring-2 focus:ring-primary">
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-i18n="rateLabel">Default rate (₹)</span>
+          <input type="number" inputmode="numeric" value="1200" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-i18n="unitLabel">Rate type</span>
+          <select class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md focus:outline-none focus:ring-2 focus:ring-primary">
+            <option>Per hour</option>
+            <option>Per day</option>
+            <option>Per trip</option>
+            <option>Fixed</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="flex gap-md">
+        <button type="button" onclick="showView(&#39;step1&#39;)" class="min-h-[48px] px-lg rounded border border-outline-strong bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container-low" data-i18n="back">Back</button>
+        <button type="button" onclick="showView(&#39;step3&#39;)" class="flex-1 inline-flex items-center justify-center gap-sm min-h-[48px] px-2xl rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">
+          <span data-i18n="nextCustomer">Next: Add customer</span>
+          <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ONBOARDING STEP 3: FIRST CUSTOMER & PROJECT -->
+    <section id="view-step3" hidden class="bg-surface border border-outline rounded-md p-2xl flex flex-col gap-lg">
+      <div class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-primary" data-i18n="step3Of3">Step 3 of 3</span>
+          <span class="text-label-md text-muted" data-i18n="step3Tag">Customer &amp; site</span>
+        </div>
+        <div class="grid grid-cols-3 gap-xs" aria-hidden="true">
+          <div class="h-1.5 rounded-full bg-primary"></div>
+          <div class="h-1.5 rounded-full bg-primary"></div>
+          <div class="h-1.5 rounded-full bg-primary"></div>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="font-headline text-headline-md text-on-surface" data-i18n="custTitle">Add your first customer &amp; site</h1>
+        <p class="text-body-md text-muted mt-xs" data-i18n="custSub">Group work records and bills by customer and site.</p>
+      </div>
+
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md text-on-surface" data-i18n="custNameLabel">Customer name</span>
+        <input type="text" value="Selvi Constructions" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md focus:outline-none focus:ring-2 focus:ring-primary">
+      </label>
+
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md text-on-surface" data-i18n="projNameLabel">Project / site name</span>
+        <input type="text" value="Lake Road Site" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md focus:outline-none focus:ring-2 focus:ring-primary">
+      </label>
+
+      <div class="bg-primary-container rounded px-md py-sm flex items-center gap-sm text-label-md text-on-primary-container">
+        <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+        <span data-i18n="readyNote">Ready: Murugan Earth Movers • JCB 3DX TN 00 AB 1234 (₹1,200/hr)</span>
+      </div>
+
+      <div class="flex gap-md">
+        <button type="button" onclick="showView(&#39;step2&#39;)" class="min-h-[48px] px-lg rounded border border-outline-strong bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container-low" data-i18n="back">Back</button>
+        <a href="../home/HomeDashboard.html" class="flex-1 inline-flex items-center justify-center gap-sm min-h-[48px] px-2xl rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">
+          <i data-lucide="check" class="w-5 h-5" aria-hidden="true"></i>
+          <span data-i18n="finish">Finish setup</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showView(id) {
+      ['signin','step1','step2','step3'].forEach(v => {
+        document.getElementById('view-' + v).hidden = (v !== id);
+        const tab = document.getElementById('tab-' + v);
+        tab.className = v === id
+          ? 'min-h-[48px] px-sm rounded font-label text-label-md bg-surface text-primary border border-outline'
+          : 'min-h-[48px] px-sm rounded font-label text-label-md text-muted';
+      });
+    }
+
+    function openOtpStep() {
+      const email = document.getElementById('emailInput').value.trim() || 'murugan.earthmovers@example.com';
+      document.getElementById('otpEmailPreview').textContent = email;
+      document.getElementById('email-entry-box').hidden = true;
+      document.getElementById('otp-entry-box').hidden = false;
+    }
+
+    function closeOtpStep() {
+      document.getElementById('otp-entry-box').hidden = true;
+      document.getElementById('email-entry-box').hidden = false;
+    }
+
+    function resendOtp() {
+      const btn = document.getElementById('resendBtn');
+      btn.textContent = lang === 'ta' ? 'குறியீடு அனுப்பப்பட்டது' : 'Code resent';
+      setTimeout(() => {
+        btn.textContent = copy[lang].resendCode;
+      }, 2500);
+    }
+
+    const copy = {
+      en: {
+        tabSignIn: "Sign in", tabStep1: "1. Business", tabStep2: "2. Vehicle", tabStep3: "3. Customer",
+        signInTitle: "Sign in to your business", signInSub: "One login per business. No password to remember.",
+        googleBtn: "Continue with Google", or: "or", emailLabel: "Email address", sendCode: "Send 6-digit email code",
+        otpSentTitle: "Enter 6-digit code", otpSentTo: "Sent to", changeEmail: "Change",
+        otpInputLabel: "6-digit email code", verifyCode: "Verify & continue", resendCode: "Resend code",
+        signInTrust: "Your records and bills stay private to your business account.",
+        step1Of3: "Step 1 of 3", step1Tag: "Business", bizTitle: "Your business details",
+        bizSub: "Printed at the top of your A4 bills and WhatsApp summaries.",
+        bizNameLabel: "Business name (shown on bills)", phoneLabel: "Phone number",
+        langPrefLabel: "App & bill language", nextVehicle: "Next: Add first vehicle",
+        step2Of3: "Step 2 of 3", step2Tag: "Vehicle & rate", vehTitle: "Add your first vehicle",
+        vehSub: "Used to calculate bills automatically. You can add more later.",
+        vehNameLabel: "Vehicle name & number", rateLabel: "Default rate (₹)", unitLabel: "Rate type",
+        back: "Back", nextCustomer: "Next: Add customer",
+        step3Of3: "Step 3 of 3", step3Tag: "Customer & site", custTitle: "Add your first customer & site",
+        custSub: "Group work records and bills by customer and site.",
+        custNameLabel: "Customer name", projNameLabel: "Project / site name",
+        readyNote: "Ready: Murugan Earth Movers • JCB 3DX TN 00 AB 1234 (₹1,200/hr)",
+        finish: "Finish setup"
+      },
+      ta: {
+        tabSignIn: "உள்நுழைக", tabStep1: "1. நிறுவனம்", tabStep2: "2. வாகனம்", tabStep3: "3. வாடிக்கையாளர்",
+        signInTitle: "உங்கள் நிறுவனத்தில் உள்நுழைக", signInSub: "ஒரு நிறுவனத்திற்கு ஒரு உள்நுழைவு. கடவுச்சொல் தேவையில்லை.",
+        googleBtn: "Google மூலம் தொடரவும்", or: "அல்லது", emailLabel: "மின்னஞ்சல் முகவரி", sendCode: "6-இலக்க குறியீட்டை அனுப்பவும்",
+        otpSentTitle: "6-இலக்க குறியீட்டை உள்ளிடவும்", otpSentTo: "அனுப்பப்பட்டது:", changeEmail: "மாற்றுக",
+        otpInputLabel: "6-இலக்க மின்னஞ்சல் குறியீடு", verifyCode: "சரிபார்த்து தொடரவும்", resendCode: "மீண்டும் அனுப்புக",
+        signInTrust: "உங்கள் பதிவுகள் மற்றும் பில்கள் உங்கள் நிறுவனக் கணக்கில் பாதுகாப்பாக இருக்கும்.",
+        step1Of3: "படி 1 / 3", step1Tag: "நிறுவனம்", bizTitle: "நிறுவன விவரங்கள்",
+        bizSub: "உங்கள் A4 பில்கள் மற்றும் WhatsApp சுருக்கங்களின் மேலே அச்சிடப்படும்.",
+        bizNameLabel: "நிறுவனத்தின் பெயர் (பில்லில் தோன்றும்)", phoneLabel: "தொலைபேசி எண்",
+        langPrefLabel: "செயலி & பில் மொழி", nextVehicle: "அடுத்து: வாகனம் சேர்க்கவும்",
+        step2Of3: "படி 2 / 3", step2Tag: "வாகனம் & கட்டணம்", vehTitle: "முதல் வாகனத்தைச் சேர்க்கவும்",
+        vehSub: "பில்களைத் தானாகக் கணக்கிடப் பயன்படும். பிறகு மேலும் சேர்க்கலாம்.",
+        vehNameLabel: "வாகனத்தின் பெயர் & எண்", rateLabel: "இயல்புநிலை கட்டணம் (₹)", unitLabel: "கட்டண வகை",
+        back: "பின்", nextCustomer: "அடுத்து: வாடிக்கையாளர்",
+        step3Of3: "படி 3 / 3", step3Tag: "வாடிக்கையாளர் & இடம்", custTitle: "முதல் வாடிக்கையாளர் & இடம்",
+        custSub: "வேலைப் பதிவுகள் மற்றும் பில்களை வாடிக்கையாளர் மற்றும் இடத்தின்படி தொகுக்கவும்.",
+        custNameLabel: "வாடிக்கையாளர் பெயர்", projNameLabel: "வேலை இடம் / திட்டம்",
+        readyNote: "தயார்: Murugan Earth Movers • JCB 3DX TN 00 AB 1234 (₹1,200/மணி)",
+        finish: "அமைப்பை முடிக்கவும்"
+      }
+    };
+
+    let lang = 'en';
+    function toggleLang() {
+      lang = lang === 'en' ? 'ta' : 'en';
+      document.documentElement.lang = lang;
+      document.getElementById('langLabel').textContent = lang === 'en' ? 'தமிழ்' : 'English';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (copy[lang][k]) el.textContent = copy[lang][k];
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+  </script>
+
+
+</body></html>

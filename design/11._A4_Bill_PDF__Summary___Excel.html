@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A4 Bill PDF, Summary &amp; Excel — Bill Easierzz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c4ae83b5ddfc692b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#12355B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#12355B',
+        'amber': '#F2A900',
+        'on-amber': '#101828',
+        'amber-container': '#FFF4D6',
+        'on-amber-container': '#8A5A00',
+        'background': '#F7F8FA',
+        'on-background': '#101828',
+        'surface': '#FFFFFF',
+        'on-surface': '#101828',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#F0F2F5',
+        'surface-container-high': '#E4E7EC',
+        'muted': '#475467',
+        'outline': '#D0D5DD',
+        'outline-strong': '#98A2B3',
+        'success': '#1B7F3B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#135D2B',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF4D6',
+        'on-warning-container': '#8A5A00',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE4E2',
+        'on-error-container': '#912018',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'tamil-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <header class="bg-surface border-b border-outline sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-lg py-sm min-h-[64px] flex flex-wrap items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <a href="../bills/BillsAndPreview.html" aria-label="Back to Bills" class="inline-flex items-center justify-center w-4xl h-4xl min-w-[48px] min-h-[48px] rounded border border-outline-strong bg-surface text-on-surface">
+          <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <h1 class="font-headline text-title-lg text-on-surface">Documents &amp; Exports</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-xs">
+        <button type="button" onclick="showDoc(&#39;a4&#39;)" id="doc-a4" class="min-h-[48px] px-md rounded bg-primary text-on-primary font-label text-label-md">A4 Bill PDF</button>
+        <button type="button" onclick="showDoc(&#39;summary&#39;)" id="doc-summary" class="min-h-[48px] px-md rounded bg-surface border border-outline-strong text-on-surface font-label text-label-md">Project Summary</button>
+        <button type="button" onclick="showDoc(&#39;excel&#39;)" id="doc-excel" class="min-h-[48px] px-md rounded bg-surface border border-outline-strong text-on-surface font-label text-label-md">Excel (.xlsx)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-lg py-2xl flex flex-col gap-lg">
+    <!-- A4 BILL PDF -->
+    <section id="view-a4" class="bg-surface border border-outline rounded-md p-2xl sm:p-3xl flex flex-col gap-2xl max-w-3xl mx-auto w-full">
+      <div class="flex flex-col sm:flex-row justify-between gap-md border-b border-outline pb-lg">
+        <div>
+          <p class="font-headline text-headline-md text-primary">Murugan Earth Movers</p>
+          <p class="text-body-md text-muted">JCB, Excavator &amp; Lorry Rental • +91 98400 12345</p>
+        </div>
+        <div class="sm:text-right">
+          <p class="font-title text-title-lg text-on-surface">BILL / ரசீது</p>
+          <p class="text-body-md text-muted tabular-nums">No: BE-2026-014</p>
+          <p class="text-body-md text-muted tabular-nums">Date: 02-12-2026</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-md bg-surface-container-low p-md rounded">
+        <div>
+          <p class="font-label text-label-sm text-muted">Bill To / வாடிக்கையாளர்</p>
+          <p class="font-title text-title-md text-on-surface">Selvi Constructions</p>
+          <p class="text-body-md text-muted">Lake Road Site</p>
+        </div>
+        <div>
+          <p class="font-label text-label-sm text-muted">Vehicle &amp; Operator</p>
+          <p class="font-title text-title-md text-on-surface">JCB 3DX TN 00 AB 1234</p>
+          <p class="text-body-md text-muted">Operator: Ramesh • ₹1,200 / hr</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto border border-outline rounded">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container border-b border-outline">
+            <tr>
+              <th class="px-md py-sm font-label text-label-md text-muted">Date</th>
+              <th class="px-md py-sm font-label text-label-md text-muted">Work details</th>
+              <th class="px-md py-sm font-label text-label-md text-muted text-right">Hours</th>
+              <th class="px-md py-sm font-label text-label-md text-muted text-right">Rate</th>
+              <th class="px-md py-sm font-label text-label-md text-muted text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline">
+            <tr>
+              <td class="px-md py-md text-body-md tabular-nums">01-12-2026</td>
+              <td class="px-md py-md text-body-md">8:00 AM – 5:30 PM (1 h break)</td>
+              <td class="px-md py-md text-body-md text-right tabular-nums">8 h 30 m</td>
+              <td class="px-md py-md text-body-md text-right tabular-nums">₹1,200</td>
+              <td class="px-md py-md font-title text-title-md text-right tabular-nums">₹10,200</td>
+            </tr>
+            <tr>
+              <td class="px-md py-md text-body-md tabular-nums">02-12-2026</td>
+              <td class="px-md py-md text-body-md">9:00 AM – 1:00 PM</td>
+              <td class="px-md py-md text-body-md text-right tabular-nums">4 h 00 m</td>
+              <td class="px-md py-md text-body-md text-right tabular-nums">₹1,200</td>
+              <td class="px-md py-md font-title text-title-md text-right tabular-nums">₹4,800</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex flex-col items-end gap-xs border-t border-outline pt-lg">
+        <div class="w-full sm:w-64 flex justify-between text-body-md">
+          <span class="text-muted">Total (மொத்தம்)</span>
+          <span class="font-title text-title-md tabular-nums">₹15,000</span>
+        </div>
+        <div class="w-full sm:w-64 flex justify-between text-body-md">
+          <span class="text-muted">Advance (முன்பணம்)</span>
+          <span class="text-success tabular-nums">- ₹5,000</span>
+        </div>
+        <div class="w-full sm:w-64 flex justify-between border-t border-outline pt-sm mt-xs">
+          <span class="font-title text-title-lg text-primary">Balance Due (மீதி)</span>
+          <span class="font-headline text-headline-md text-primary tabular-nums">₹10,000</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT SUMMARY PDF -->
+    <section id="view-summary" hidden class="bg-surface border border-outline rounded-md p-2xl flex flex-col gap-lg max-w-3xl mx-auto w-full">
+      <h2 class="font-headline text-headline-md text-primary">Project Summary — Lake Road Site</h2>
+      <p class="text-body-md text-muted">Customer: Selvi Constructions • Period: 01-12-2026 to 02-12-2026</p>
+      <div class="grid grid-cols-3 gap-md bg-surface-container-low p-lg rounded">
+        <div>
+          <p class="font-label text-label-sm text-muted">Total Hours</p>
+          <p class="font-title text-title-lg tabular-nums">12 h 30 m</p>
+        </div>
+        <div>
+          <p class="font-label text-label-sm text-muted">Billed</p>
+          <p class="font-title text-title-lg tabular-nums">₹15,000</p>
+        </div>
+        <div>
+          <p class="font-label text-label-sm text-muted">Balance</p>
+          <p class="font-title text-title-lg text-primary tabular-nums">₹10,000</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXCEL LAYOUT -->
+    <section id="view-excel" hidden class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+      <h2 class="font-title text-title-lg text-on-surface">Excel Export Layout (.xlsx)</h2>
+      <div class="overflow-x-auto border border-outline rounded">
+        <table class="w-full text-left border-collapse text-label-md">
+          <thead class="bg-success-container text-on-success-container">
+            <tr>
+              <th class="px-md py-sm border-r border-outline">Date</th>
+              <th class="px-md py-sm border-r border-outline">Customer</th>
+              <th class="px-md py-sm border-r border-outline">Project</th>
+              <th class="px-md py-sm border-r border-outline">Vehicle</th>
+              <th class="px-md py-sm border-r border-outline">Operator</th>
+              <th class="px-md py-sm border-r border-outline">Start</th>
+              <th class="px-md py-sm border-r border-outline">End</th>
+              <th class="px-md py-sm border-r border-outline">Break</th>
+              <th class="px-md py-sm border-r border-outline">Net Hrs</th>
+              <th class="px-md py-sm border-r border-outline">Rate (₹)</th>
+              <th class="px-md py-sm">Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline tabular-nums">
+            <tr>
+              <td class="px-md py-sm border-r border-outline">01-12-2026</td>
+              <td class="px-md py-sm border-r border-outline">Selvi Constructions</td>
+              <td class="px-md py-sm border-r border-outline">Lake Road Site</td>
+              <td class="px-md py-sm border-r border-outline">JCB 3DX TN 00 AB 1234</td>
+              <td class="px-md py-sm border-r border-outline">Ramesh</td>
+              <td class="px-md py-sm border-r border-outline">8:00 AM</td>
+              <td class="px-md py-sm border-r border-outline">5:30 PM</td>
+              <td class="px-md py-sm border-r border-outline">1 h</td>
+              <td class="px-md py-sm border-r border-outline">8.5</td>
+              <td class="px-md py-sm border-r border-outline">1200</td>
+              <td class="px-md py-sm font-title">10200</td>
+            </tr>
+            <tr>
+              <td class="px-md py-sm border-r border-outline">02-12-2026</td>
+              <td class="px-md py-sm border-r border-outline">Selvi Constructions</td>
+              <td class="px-md py-sm border-r border-outline">Lake Road Site</td>
+              <td class="px-md py-sm border-r border-outline">JCB 3DX TN 00 AB 1234</td>
+              <td class="px-md py-sm border-r border-outline">Ramesh</td>
+              <td class="px-md py-sm border-r border-outline">9:00 AM</td>
+              <td class="px-md py-sm border-r border-outline">1:00 PM</td>
+              <td class="px-md py-sm border-r border-outline">0 h</td>
+              <td class="px-md py-sm border-r border-outline">4.0</td>
+              <td class="px-md py-sm border-r border-outline">1200</td>
+              <td class="px-md py-sm font-title">4800</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showDoc(id) {
+      ['a4','summary','excel'].forEach(v => {
+        document.getElementById('view-' + v).hidden = (v !== id);
+        const btn = document.getElementById('doc-' + v);
+        btn.className = v === id
+          ? 'min-h-[48px] px-md rounded bg-primary text-on-primary font-label text-label-md'
+          : 'min-h-[48px] px-md rounded bg-surface border border-outline-strong text-on-surface font-label text-label-md';
+      });
+    }
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+  </script>
+
+
+</body></html>

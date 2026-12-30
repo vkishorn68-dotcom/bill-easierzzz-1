@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Bill — Manual Entry — Bill Easierzz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c4ae83b5ddfc692b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#12355B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#12355B',
+        'amber': '#F2A900',
+        'on-amber': '#101828',
+        'amber-container': '#FFF4D6',
+        'on-amber-container': '#8A5A00',
+        'background': '#F7F8FA',
+        'on-background': '#101828',
+        'surface': '#FFFFFF',
+        'on-surface': '#101828',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#F0F2F5',
+        'surface-container-high': '#E4E7EC',
+        'muted': '#475467',
+        'outline': '#D0D5DD',
+        'outline-strong': '#98A2B3',
+        'success': '#1B7F3B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#135D2B',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF4D6',
+        'on-warning-container': '#8A5A00',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE4E2',
+        'on-error-container': '#912018',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'tamil-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Task Flow Header (Back button, no bottom tabs) -->
+  <header class="bg-surface border-b border-outline sticky top-0 z-20">
+    <div class="max-w-3xl mx-auto px-lg min-h-[64px] flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <a href="../home/HomeDashboard.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-4xl h-4xl min-w-[48px] min-h-[48px] rounded border border-outline-strong bg-surface text-on-surface">
+          <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <div>
+          <h1 class="font-headline text-title-lg text-on-surface" data-i18n="pageTitle">New bill</h1>
+          <p class="text-label-md text-muted" data-i18n="pageSub">Mix typed and scanned rows in one bill</p>
+        </div>
+      </div>
+      <button type="button" onclick="toggleLang()" class="inline-flex items-center gap-xs min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface font-label text-label-md">
+        <i data-lucide="languages" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+        <span id="langLabel">தமிழ்</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-3xl w-full mx-auto px-lg py-lg flex flex-col gap-lg pb-4xl">
+    <!-- Mode Switch: Enter Manually vs Scan Photo -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+      <div class="bg-primary text-on-primary border border-primary rounded-md p-md flex items-center gap-sm min-h-[48px]">
+        <i data-lucide="keyboard" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+        <div>
+          <p class="font-label text-label-lg" data-i18n="modeManual">Enter manually</p>
+          <p class="text-label-sm opacity-90" data-i18n="modeManualSub">Active • Totals update live</p>
+        </div>
+      </div>
+      <a href="../photo-review/PhotoUploadAndReview.html" class="bg-amber-container text-on-amber border border-amber rounded-md p-md flex items-center gap-sm min-h-[48px] hover:opacity-95">
+        <i data-lucide="camera" class="w-5 h-5 text-on-amber-container shrink-0" aria-hidden="true"></i>
+        <div>
+          <p class="font-label text-label-lg" data-i18n="modeScan">Scan notebook photo</p>
+          <p class="text-label-sm text-on-amber-container" data-i18n="modeScanSub">Add rows from AI photo check</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- Customer, Project & Vehicle -->
+    <section class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+      <h2 class="font-title text-title-md text-on-surface" data-i18n="billFor">Bill details</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-i18n="custLabel">Customer</span>
+          <select class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md">
+            <option selected>Selvi Constructions</option>
+            <option>+ Add new customer</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-i18n="projLabel">Project / Site</span>
+          <select class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md">
+            <option selected>Lake Road Site</option>
+            <option>+ Add new project</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-i18n="vehLabel">Vehicle</span>
+          <select class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md">
+            <option selected>JCB 3DX TN 00 AB 1234</option>
+            <option>+ Add new vehicle</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-i18n="opLabel">Operator</span>
+          <input type="text" value="Ramesh" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md">
+        </label>
+      </div>
+    </section>
+
+    <!-- Work Rows (Live Calculating) -->
+    <section class="flex flex-col gap-md" id="rowsContainer">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-title-md text-on-surface" data-i18n="workRows">Work rows (2)</h2>
+        <button type="button" onclick="addRow()" class="inline-flex items-center gap-xs min-h-[48px] px-lg rounded border border-outline-strong bg-surface text-primary font-label text-label-lg">
+          <i data-lucide="plus" class="w-5 h-5" aria-hidden="true"></i>
+          <span data-i18n="addRow">Add row</span>
+        </button>
+      </div>
+
+      <!-- Row 1 -->
+      <article class="work-row bg-surface border border-outline rounded-md p-lg flex flex-col gap-md" data-rate="1200" data-hours="8.5">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-xs">
+            <span class="font-label text-label-md text-primary">Row 1</span>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+              <i data-lucide="camera" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>From photo</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <button type="button" onclick="copyRow(this)" aria-label="Copy row 1" class="inline-flex items-center justify-center w-4xl h-4xl min-w-[48px] min-h-[48px] rounded border border-outline-strong bg-surface text-on-surface">
+              <i data-lucide="copy" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+            <button type="button" onclick="removeRow(this)" aria-label="Remove row 1" class="inline-flex items-center justify-center w-4xl h-4xl min-w-[48px] min-h-[48px] rounded border border-error bg-error-container text-on-error-container">
+              <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Date</span>
+            <input type="text" value="01-12-2026" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Start – End time</span>
+            <input type="text" value="8:00 AM – 5:30 PM" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Break (hrs)</span>
+            <input type="number" step="0.5" value="1" oninput="recalc()" class="row-break min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md tabular-nums">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-sm items-end">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Net hours</span>
+            <input type="number" step="0.5" value="8.5" oninput="recalc()" class="row-hours min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Rate (₹ / hr)</span>
+            <input type="number" value="1200" oninput="recalc()" class="row-rate min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md tabular-nums">
+          </label>
+          <div class="col-span-2 sm:col-span-1 bg-surface-container-low border border-outline rounded p-md flex items-center justify-between">
+            <span class="font-label text-label-md text-muted">Amount</span>
+            <span class="row-amount font-title text-title-lg text-on-surface tabular-nums">₹10,200</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 2 -->
+      <article class="work-row bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-xs">
+            <span class="font-label text-label-md text-primary">Row 2</span>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm">
+              <i data-lucide="keyboard" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Typed</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <button type="button" onclick="copyRow(this)" aria-label="Copy row 2" class="inline-flex items-center justify-center w-4xl h-4xl min-w-[48px] min-h-[48px] rounded border border-outline-strong bg-surface text-on-surface">
+              <i data-lucide="copy" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+            <button type="button" onclick="removeRow(this)" aria-label="Remove row 2" class="inline-flex items-center justify-center w-4xl h-4xl min-w-[48px] min-h-[48px] rounded border border-error bg-error-container text-on-error-container">
+              <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Date</span>
+            <input type="text" value="02-12-2026" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Start – End time</span>
+            <input type="text" value="9:00 AM – 1:00 PM" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Break (hrs)</span>
+            <input type="number" step="0.5" value="0" oninput="recalc()" class="row-break min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md tabular-nums">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-sm items-end">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Net hours</span>
+            <input type="number" step="0.5" value="4" oninput="recalc()" class="row-hours min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Rate (₹ / hr)</span>
+            <input type="number" value="1200" oninput="recalc()" class="row-rate min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md tabular-nums">
+          </label>
+          <div class="col-span-2 sm:col-span-1 bg-surface-container-low border border-outline rounded p-md flex items-center justify-between">
+            <span class="font-label text-label-md text-muted">Amount</span>
+            <span class="row-amount font-title text-title-lg text-on-surface tabular-nums">₹4,800</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Advance & Totals Summary -->
+    <section class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md text-on-surface" data-i18n="advanceLabel">Advance received (₹)</span>
+        <input type="number" id="advanceInput" value="5000" oninput="recalc()" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md tabular-nums">
+      </label>
+
+      <div class="border-t border-outline pt-md flex flex-col gap-xs">
+        <div class="flex justify-between text-body-md">
+          <span class="text-muted" data-i18n="total">Total work</span>
+          <span id="billTotal" class="font-title text-title-md text-on-surface tabular-nums">₹15,000</span>
+        </div>
+        <div class="flex justify-between text-body-md">
+          <span class="text-muted" data-i18n="advance">Less advance</span>
+          <span id="billAdvance" class="font-body text-on-surface tabular-nums">- ₹5,000</span>
+        </div>
+        <div class="flex justify-between border-t border-outline pt-sm mt-xs">
+          <span class="font-title text-title-lg text-primary" data-i18n="balance">Balance due</span>
+          <span id="billBalance" class="font-headline text-headline-md text-primary tabular-nums">₹10,000</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm pt-sm">
+        <a href="../bills/BillsAndPreview.html" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-lg rounded border border-outline-strong bg-surface text-on-surface font-label text-label-lg">
+          <span data-i18n="saveDraft">Save draft</span>
+        </a>
+        <a href="../documents/A4BillAndExports.html" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-lg rounded bg-primary text-on-primary font-label text-label-lg">
+          <i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i>
+          <span data-i18n="previewIssue">Preview &amp; issue PDF</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function fmtINR(n) {
+      return '₹' + Math.round(n).toLocaleString('en-IN');
+    }
+    function recalc() {
+      let total = 0;
+      document.querySelectorAll('.work-row').forEach(row => {
+        const hrs = parseFloat(row.querySelector('.row-hours').value) || 0;
+        const rate = parseFloat(row.querySelector('.row-rate').value) || 0;
+        const amt = hrs * rate;
+        row.querySelector('.row-amount').textContent = fmtINR(amt);
+        total += amt;
+      });
+      const adv = parseFloat(document.getElementById('advanceInput').value) || 0;
+      document.getElementById('billTotal').textContent = fmtINR(total);
+      document.getElementById('billAdvance').textContent = '- ' + fmtINR(adv);
+      document.getElementById('billBalance').textContent = fmtINR(total - adv);
+    }
+    function addRow() {
+      const first = document.querySelector('.work-row');
+      if (!first) return;
+      const clone = first.cloneNode(true);
+      clone.querySelector('.row-hours').value = '4';
+      document.getElementById('rowsContainer').appendChild(clone);
+      lucide.createIcons();
+      recalc();
+    }
+    function copyRow(btn) {
+      const row = btn.closest('.work-row');
+      const clone = row.cloneNode(true);
+      row.after(clone);
+      lucide.createIcons();
+      recalc();
+    }
+    function removeRow(btn) {
+      const rows = document.querySelectorAll('.work-row');
+      if (rows.length > 1) {
+        btn.closest('.work-row').remove();
+        recalc();
+      }
+    }
+    const copy = {
+      en: {
+        pageTitle: "New bill", pageSub: "Mix typed and scanned rows in one bill",
+        modeManual: "Enter manually", modeManualSub: "Active • Totals update live",
+        modeScan: "Scan notebook photo", modeScanSub: "Add rows from AI photo check",
+        billFor: "Bill details", custLabel: "Customer", projLabel: "Project / Site",
+        vehLabel: "Vehicle", opLabel: "Operator", workRows: "Work rows", addRow: "Add row",
+        advanceLabel: "Advance received (₹)", total: "Total work", advance: "Less advance",
+        balance: "Balance due", saveDraft: "Save draft", previewIssue: "Preview & issue PDF"
+      },
+      ta: {
+        pageTitle: "புதிய பில்", pageSub: "தட்டச்சு & படம் எடுத்த வரிகளை ஒன்றாக சேர்க்கலாம்",
+        modeManual: "கையால் தட்டச்சு செய்", modeManualSub: "செயலில் • மொத்தம் உடனே மாறும்",
+        modeScan: "நோட்டுப் படம் எடு", modeScanSub: "AI சரிபார்ப்பில் இருந்து சேர்க்கவும்",
+        billFor: "பில் விவரங்கள்", custLabel: "வாடிக்கையாளர்", projLabel: "வேலை இடம்",
+        vehLabel: "வாகனம்", opLabel: "ஓட்டுநர்", workRows: "வேலை வரிகள்", addRow: "வரி சேர்",
+        advanceLabel: "பெற்ற முன்பணம் (₹)", total: "மொத்த வேலை", advance: "முன்பணம் கழிவு",
+        balance: "மீதித் தொகை", saveDraft: "வரைவாக சேமி", previewIssue: "PDF பில் பார் & வெளியிடு"
+      }
+    };
+    let lang = 'en';
+    function toggleLang() {
+      lang = lang === 'en' ? 'ta' : 'en';
+      document.documentElement.lang = lang;
+      document.getElementById('langLabel').textContent = lang === 'en' ? 'தமிழ்' : 'English';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (copy[lang][k]) el.textContent = copy[lang][k];
+      });
+    }
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+  </script>
+
+
+</body></html>

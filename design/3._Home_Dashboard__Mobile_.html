@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Bill Easierzz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c4ae83b5ddfc692b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#12355B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#12355B',
+        'amber': '#F2A900',
+        'on-amber': '#101828',
+        'amber-container': '#FFF4D6',
+        'on-amber-container': '#8A5A00',
+        'background': '#F7F8FA',
+        'on-background': '#101828',
+        'surface': '#FFFFFF',
+        'on-surface': '#101828',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#F0F2F5',
+        'surface-container-high': '#E4E7EC',
+        'muted': '#475467',
+        'outline': '#D0D5DD',
+        'outline-strong': '#98A2B3',
+        'success': '#1B7F3B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#135D2B',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF4D6',
+        'on-warning-container': '#8A5A00',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE4E2',
+        'on-error-container': '#912018',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'tamil-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Desktop Sidebar (1280px+) -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-[240px] lg:min-h-screen bg-surface border-r border-outline p-lg gap-lg shrink-0">
+    <div class="flex items-center gap-sm px-sm py-xs">
+      <div class="w-3xl h-3xl rounded bg-primary text-on-primary flex items-center justify-center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="2"></rect>
+          <path d="M8 8H14M8 12H11" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="17" cy="17" r="5" fill="#F2A900"></circle>
+          <path d="M14.8 17L16.3 18.5L19.5 15.3" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+      <span class="font-headline text-title-lg text-primary">Bill Easierzz</span>
+    </div>
+
+    <a href="../bill-entry/NewBillManual.html" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-lg rounded bg-primary text-on-primary font-label text-label-lg">
+      <i data-lucide="plus-circle" class="w-5 h-5" aria-hidden="true"></i>
+      <span data-i18n="newBill">New bill</span>
+    </a>
+
+    <nav class="flex flex-col gap-xs" aria-label="Main navigation">
+      <a href="../home/HomeDashboard.html" aria-current="page" class="flex items-center gap-md min-h-[48px] px-md rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+        <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+        <span data-i18n="navHome">Home</span>
+      </a>
+      <a href="../records/RecordsLedger.html" class="flex items-center gap-md min-h-[48px] px-md rounded text-muted hover:bg-surface-container-low font-label text-label-lg">
+        <i data-lucide="notebook-pen" class="w-5 h-5" aria-hidden="true"></i>
+        <span data-i18n="navRecords">Records</span>
+      </a>
+      <a href="../bills/BillsAndPreview.html" class="flex items-center gap-md min-h-[48px] px-md rounded text-muted hover:bg-surface-container-low font-label text-label-lg">
+        <i data-lucide="receipt" class="w-5 h-5" aria-hidden="true"></i>
+        <span data-i18n="navBills">Bills</span>
+      </a>
+      <a href="../more/DirectoryAndReports.html" class="flex items-center gap-md min-h-[48px] px-md rounded text-muted hover:bg-surface-container-low font-label text-label-lg">
+        <i data-lucide="layout-grid" class="w-5 h-5" aria-hidden="true"></i>
+        <span data-i18n="navMore">More</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0 pb-4xl lg:pb-0">
+    <!-- Top Header -->
+    <header class="bg-surface border-b border-outline sticky top-0 z-20">
+      <div class="max-w-4xl mx-auto px-lg min-h-[64px] flex items-center justify-between gap-sm">
+        <div>
+          <p class="font-label text-label-sm text-muted">Murugan Earth Movers</p>
+          <h1 class="font-headline text-title-lg text-on-surface" data-i18n="navHome">Home</h1>
+        </div>
+        <div class="flex items-center gap-xs">
+          <button type="button" onclick="toggleLang()" class="inline-flex items-center gap-xs min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface font-label text-label-md">
+            <i data-lucide="languages" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <span id="langLabel">தமிழ்</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- State Switcher Bar for QA -->
+      <div class="max-w-4xl mx-auto px-lg pb-sm flex items-center gap-xs overflow-x-auto">
+        <span class="font-label text-label-sm text-muted shrink-0">State:</span>
+        <button type="button" onclick="setState(&#39;normal&#39;)" id="st-normal" class="min-h-[36px] px-md rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0">Normal</button>
+        <button type="button" onclick="setState(&#39;loading&#39;)" id="st-loading" class="min-h-[36px] px-md rounded-full bg-surface-container text-muted font-label text-label-sm shrink-0">Loading</button>
+        <button type="button" onclick="setState(&#39;empty&#39;)" id="st-empty" class="min-h-[36px] px-md rounded-full bg-surface-container text-muted font-label text-label-sm shrink-0">Empty</button>
+        <button type="button" onclick="setState(&#39;error&#39;)" id="st-error" class="min-h-[36px] px-md rounded-full bg-surface-container text-muted font-label text-label-sm shrink-0">Error</button>
+        <button type="button" onclick="setState(&#39;offline&#39;)" id="st-offline" class="min-h-[36px] px-md rounded-full bg-surface-container text-muted font-label text-label-sm shrink-0">Offline</button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-lg pt-lg pb-24 lg:pb-lg flex flex-col gap-lg">
+      <!-- Offline Banner -->
+      <div id="banner-offline" hidden class="bg-warning-container border border-warning rounded-md p-md flex items-center gap-sm text-on-warning-container">
+        <i data-lucide="wifi-off" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+        <span class="font-label text-label-md" data-i18n="offlineMsg">No internet. You can still type rows; photo AI needs internet.</span>
+      </div>
+
+      <!-- Error State -->
+      <section id="state-error" hidden class="bg-error-container border border-error rounded-md p-2xl flex flex-col items-start gap-md">
+        <div class="flex items-center gap-sm text-on-error-container">
+          <i data-lucide="alert-circle" class="w-6 h-6" aria-hidden="true"></i>
+          <h2 class="font-title text-title-lg" data-i18n="errTitle">Could not load today’s summary</h2>
+        </div>
+        <p class="text-body-md text-on-error-container" data-i18n="errDesc">Check your connection and try again. Your saved bills are safe.</p>
+        <button type="button" onclick="setState(&#39;normal&#39;)" class="min-h-[48px] px-xl rounded bg-error text-on-error font-label text-label-lg" data-i18n="retry">Try again</button>
+      </section>
+
+      <!-- Loading State -->
+      <section id="state-loading" hidden class="flex flex-col gap-lg" aria-label="Loading">
+        <div class="h-24 rounded-md bg-surface-container animate-pulse"></div>
+        <div class="grid grid-cols-2 gap-md">
+          <div class="h-28 rounded-md bg-surface-container animate-pulse"></div>
+          <div class="h-28 rounded-md bg-surface-container animate-pulse"></div>
+        </div>
+        <div class="h-36 rounded-md bg-surface-container animate-pulse"></div>
+      </section>
+
+      <!-- Empty State -->
+      <section id="state-empty" hidden class="bg-surface border border-outline rounded-md p-3xl flex flex-col items-center text-center gap-md">
+        <div class="w-4xl h-4xl rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+          <i data-lucide="notebook-pen" class="w-6 h-6" aria-hidden="true"></i>
+        </div>
+        <h2 class="font-title text-title-lg text-on-surface" data-i18n="emptyTitle">No work records yet</h2>
+        <p class="text-body-md text-muted max-w-sm" data-i18n="emptyDesc">Start by taking a photo of your notebook page or typing your first job.</p>
+        <a href="../photo-review/PhotoUploadAndReview.html" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-2xl rounded bg-amber text-on-amber font-label text-label-lg">
+          <i data-lucide="camera" class="w-5 h-5" aria-hidden="true"></i>
+          <span data-i18n="scanPhoto">Scan notebook photo</span>
+        </a>
+      </section>
+
+      <!-- Normal State -->
+      <div id="state-normal" class="flex flex-col gap-lg">
+        <!-- Primary Action: New Bill (Manual or Photo) -->
+        <section class="bg-primary text-on-primary rounded-md p-lg flex flex-col gap-md">
+          <div>
+            <h2 class="font-title text-title-lg" data-i18n="createTitle">Create a new bill</h2>
+            <p class="text-body-md opacity-90" data-i18n="createSub">Type rows yourself or scan a notebook photo.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+            <a href="../photo-review/PhotoUploadAndReview.html" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-lg rounded bg-amber text-on-amber font-label text-label-lg">
+              <i data-lucide="camera" class="w-5 h-5" aria-hidden="true"></i>
+              <span data-i18n="scanPhoto">Scan notebook photo</span>
+            </a>
+            <a href="../bill-entry/NewBillManual.html" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-lg rounded bg-surface text-primary font-label text-label-lg">
+              <i data-lucide="keyboard" class="w-5 h-5" aria-hidden="true"></i>
+              <span data-i18n="typeManual">Enter manually</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Key Metrics -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <article class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-muted" data-i18n="unpaid">Unpaid balance</span>
+              <i data-lucide="indian-rupee" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums">₹10,000</p>
+            <p class="text-body-md text-muted" data-i18n="unpaidSub">Selvi Constructions • 1 issued bill</p>
+          </article>
+
+          <article class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-muted" data-i18n="needsReview">Needs your check</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>1</span>
+              </span>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums">1 photo</p>
+            <p class="text-body-md text-muted" data-i18n="reviewSub">Lake Road Site • 01-12-2026</p>
+          </article>
+        </section>
+
+        <!-- Pending Photo Review Card -->
+        <section class="flex flex-col gap-sm">
+          <h2 class="font-title text-title-md text-on-surface" data-i18n="actionNeeded">Waiting for your check</h2>
+          <article class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-sm">
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">Selvi Constructions</h3>
+                <p class="text-body-md text-muted">Lake Road Site • JCB 3DX TN 00 AB 1234</p>
+              </div>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">
+                <i data-lucide="alert-circle" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-i18n="readyReview">Ready for review</span>
+              </span>
+            </div>
+            <p class="text-body-md text-muted">01-12-2026 • AI marked 1 field to check before billing.</p>
+            <a href="../photo-review/PhotoUploadAndReview.html" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-lg rounded bg-primary text-on-primary font-label text-label-lg">
+              <span data-i18n="checkNow">Check beside photo</span>
+              <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Phone Bottom Navigation (360px - 1023px) -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-surface border-t border-outline z-30 flex items-center justify-around px-xs py-xs" aria-label="Bottom navigation">
+    <a href="../home/HomeDashboard.html" aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-primary font-label text-label-sm">
+      <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+      <span data-i18n="navHome">Home</span>
+    </a>
+    <a href="../records/RecordsLedger.html" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-muted font-label text-label-sm">
+      <i data-lucide="notebook-pen" class="w-5 h-5" aria-hidden="true"></i>
+      <span data-i18n="navRecords">Records</span>
+    </a>
+    <a href="../bill-entry/NewBillManual.html" class="flex flex-col items-center justify-center min-w-[64px] min-h-[48px] px-sm rounded bg-amber text-on-amber font-label text-label-sm">
+      <i data-lucide="plus" class="w-5 h-5" aria-hidden="true"></i>
+      <span data-i18n="newBill">New bill</span>
+    </a>
+    <a href="../bills/BillsAndPreview.html" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-muted font-label text-label-sm">
+      <i data-lucide="receipt" class="w-5 h-5" aria-hidden="true"></i>
+      <span data-i18n="navBills">Bills</span>
+    </a>
+    <a href="../more/DirectoryAndReports.html" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-muted font-label text-label-sm">
+      <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+      <span data-i18n="navMore">More</span>
+    </a>
+  </nav>
+
+  <script>
+    function setState(st) {
+      ['normal','loading','empty','error'].forEach(s => {
+        document.getElementById('state-' + s).hidden = (s !== st && !(st === 'offline' && s === 'normal'));
+      });
+      document.getElementById('banner-offline').hidden = (st !== 'offline');
+      ['normal','loading','empty','error','offline'].forEach(b => {
+        const el = document.getElementById('st-' + b);
+        el.className = b === st
+          ? 'min-h-[36px] px-md rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0'
+          : 'min-h-[36px] px-md rounded-full bg-surface-container text-muted font-label text-label-sm shrink-0';
+      });
+    }
+    const copy = {
+      en: {
+        navHome: "Home", navRecords: "Records", newBill: "New bill", navBills: "Bills", navMore: "More",
+        createTitle: "Create a new bill", createSub: "Type rows yourself or scan a notebook photo.",
+        scanPhoto: "Scan notebook photo", typeManual: "Enter manually",
+        unpaid: "Unpaid balance", unpaidSub: "Selvi Constructions • 1 issued bill",
+        needsReview: "Needs your check", reviewSub: "Lake Road Site • 01-12-2026",
+        actionNeeded: "Waiting for your check", readyReview: "Ready for review", checkNow: "Check beside photo",
+        offlineMsg: "No internet. You can still type rows; photo AI needs internet.",
+        errTitle: "Could not load today’s summary", errDesc: "Check your connection and try again. Your saved bills are safe.",
+        retry: "Try again", emptyTitle: "No work records yet", emptyDesc: "Start by taking a photo of your notebook page or typing your first job."
+      },
+      ta: {
+        navHome: "முகப்பு", navRecords: "பதிவுகள்", newBill: "புதிய பில்", navBills: "பில்கள்", navMore: "மேலும்",
+        createTitle: "புதிய பில் உருவாக்கவும்", createSub: "நீங்களே தட்டச்சு செய்யலாம் அல்லது நோட்டைப் படம் எடுக்கலாம்.",
+        scanPhoto: "நோட்டுப் படம் எடு", typeManual: "கையால் தட்டச்சு செய்",
+        unpaid: "வரவேண்டிய பாக்கி", unpaidSub: "செல்வி கன்ஸ்ட்ரக்ஷன்ஸ் • 1 பில்",
+        needsReview: "சரிபார்க்க வேண்டியவை", reviewSub: "லேக் ரோடு இடம் • 01-12-2026",
+        actionNeeded: "உங்கள் சரிபார்ப்புக்காகக் காத்திருக்கிறது", readyReview: "சரிபார்க்கத் தயார்", checkNow: "படத்தின் அருகே சரிபார்க்கவும்",
+        offlineMsg: "இணையம் இல்லை. தட்டச்சு செய்யலாம்; படத்தை AI படிக்க இணையம் தேவை.",
+        errTitle: "இன்றைய விவரங்களை ஏற்ற முடியவில்லை", errDesc: "இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
+        retry: "மீண்டும் முயலவும்", emptyTitle: "வேலைப் பதிவுகள் இல்லை", emptyDesc: "நோட்டுப் பக்கத்தைப் படம் எடுத்துத் தொடங்கவும்."
+      }
+    };
+    let lang = 'en';
+    function toggleLang() {
+      lang = lang === 'en' ? 'ta' : 'en';
+      document.documentElement.lang = lang;
+      document.getElementById('langLabel').textContent = lang === 'en' ? 'தமிழ்' : 'English';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (copy[lang][k]) el.textContent = copy[lang][k];
+      });
+    }
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Bill Easierzz",
+  "description": "Turn handwritten site work notebooks into clear A4 PDF bills and Excel sheets for JCB, Excavator, Tractor & Lorry owners.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Scan &amp; AI Review — Bill Easierzz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c4ae83b5ddfc692b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#12355B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#12355B',
+        'amber': '#F2A900',
+        'on-amber': '#101828',
+        'amber-container': '#FFF4D6',
+        'on-amber-container': '#8A5A00',
+        'background': '#F7F8FA',
+        'on-background': '#101828',
+        'surface': '#FFFFFF',
+        'on-surface': '#101828',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#F0F2F5',
+        'surface-container-high': '#E4E7EC',
+        'muted': '#475467',
+        'outline': '#D0D5DD',
+        'outline-strong': '#98A2B3',
+        'success': '#1B7F3B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#135D2B',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF4D6',
+        'on-warning-container': '#8A5A00',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE4E2',
+        'on-error-container': '#912018',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'tamil-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-surface border-b border-outline sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-lg min-h-[64px] flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <a href="../home/HomeDashboard.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-4xl h-4xl min-w-[48px] min-h-[48px] rounded border border-outline-strong bg-surface text-on-surface">
+          <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <div>
+          <h1 class="font-headline text-title-lg text-on-surface" data-i18n="pageTitle">Check notebook photo</h1>
+          <p class="text-label-md text-muted" data-i18n="pageSub">Nothing counts in bills until you confirm</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-sm">
+        <button type="button" onclick="toggleLang()" class="inline-flex items-center gap-xs min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface font-label text-label-md">
+          <i data-lucide="languages" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+          <span id="langLabel">தமிழ்</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-lg py-lg flex flex-col gap-lg">
+    <!-- Upload Queue Strip (Shows all 5 Upload states) -->
+    <section class="bg-surface border border-outline rounded-md p-md flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-sm flex-wrap">
+        <button type="button" class="inline-flex items-center gap-xs min-h-[48px] px-lg rounded bg-amber text-on-amber font-label text-label-lg">
+          <i data-lucide="camera" class="w-5 h-5" aria-hidden="true"></i>
+          <span data-i18n="addMorePhotos">Take / add photos</span>
+        </button>
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+          <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Page 1: Ready for review</span>
+        </span>
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+          <i data-lucide="loader" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Page 2: Reading...</span>
+        </span>
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+          <i data-lucide="x-circle" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Page 3: Failed (blurry)</span>
+        </span>
+      </div>
+      <a href="../records/RecordsLedger.html" class="inline-flex items-center justify-center min-h-[48px] px-lg rounded border border-outline-strong bg-surface text-on-surface font-label text-label-md" data-i18n="finishLater">Finish later</a>
+    </section>
+
+    <!-- Side-by-Side Split: Photo above on Phone, beside on Desktop -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+      <!-- LEFT / TOP: Notebook Photo Viewer (Zoom & Rotate) -->
+      <section class="lg:col-span-5 bg-surface border border-outline rounded-md p-md flex flex-col gap-sm lg:sticky lg:top-20">
+        <div class="flex items-center justify-between gap-sm">
+          <span class="font-title text-title-md text-on-surface" data-i18n="photoTitle">Notebook photo (Page 1)</span>
+          <div class="flex items-center gap-xs">
+            <button type="button" onclick="zoomPhoto(-0.2)" aria-label="Zoom out" class="inline-flex items-center justify-center w-4xl h-4xl min-w-[48px] min-h-[48px] rounded border border-outline-strong bg-surface text-on-surface">
+              <i data-lucide="zoom-out" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+            <button type="button" onclick="zoomPhoto(0.2)" aria-label="Zoom in" class="inline-flex items-center justify-center w-4xl h-4xl min-w-[48px] min-h-[48px] rounded border border-outline-strong bg-surface text-on-surface">
+              <i data-lucide="zoom-in" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+            <button type="button" onclick="rotatePhoto()" aria-label="Rotate photo 90 degrees" class="inline-flex items-center justify-center w-4xl h-4xl min-w-[48px] min-h-[48px] rounded border border-outline-strong bg-surface text-on-surface">
+              <i data-lucide="rotate-cw" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded border border-outline bg-surface-container flex items-center justify-center min-h-[280px] max-h-[520px]">
+          <img id="notebookImg" src="https://lh3.googleusercontent.com/aida/ALJJyrCJuI0Fb9hor_85g9gtVLjOYIK-73iwppaWoW0FpWr_tfJD3nJZj8glb9MjoJMl6aq95fkgNPOzKj531RSdkxi0KbFdw0UHxGuJXFmVXgzos8sOIjUeP-lClPDqMH6FrWQPpmARsUDt59BbtnHsXBTwDuJrQCNDaRtyBu_Ex-Pl5j5xehy8KKbvQTYSvm7IEt6ccEA4vrcn92fV4bGq-9qpfG0yMSokIhhbWQiA0ZNqhKOXTtODjjW_2JgC96E" alt="Handwritten JCB work notebook page for Selvi Constructions" class="w-full h-auto object-contain transition-transform duration-state-change" data-stitch-original-src="c94bfdd642565f2b===../../images/notebook_page_sample.jpg">
+        </div>
+        <p class="text-label-md text-muted" data-i18n="photoHint">Tap zoom or rotate if handwriting is sideways.</p>
+      </section>
+
+      <!-- RIGHT / BOTTOM: Extracted Form with Flagged Fields & Conflict Chooser -->
+      <section class="lg:col-span-7 flex flex-col gap-lg">
+        <!-- Customer / Vehicle Header -->
+        <div class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <h2 class="font-title text-title-lg text-on-surface">Selvi Constructions — Lake Road Site</h2>
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Clear</span>
+            </span>
+          </div>
+          <p class="text-body-md text-muted">Vehicle: JCB 3DX TN 00 AB 1234 • Operator: Ramesh</p>
+        </div>
+
+        <!-- Extracted Row 1 -->
+        <article class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <h3 class="font-title text-title-md text-on-surface">Row 1 • 01-12-2026</h3>
+            <button type="button" class="inline-flex items-center gap-xs min-h-[48px] px-md rounded border border-error bg-error-container text-on-error-container font-label text-label-md">
+              <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Remove row</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <!-- Clear Field -->
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface flex items-center justify-between">
+                <span>Start time</span>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container text-label-sm">Clear</span>
+              </span>
+              <input type="text" value="8:00 AM" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md tabular-nums">
+            </label>
+
+            <!-- Flagged Field: Please check -->
+            <div class="flex flex-col gap-xs">
+              <div class="font-label text-label-md text-on-surface flex items-center justify-between">
+                <span>End time</span>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container text-label-sm">
+                  <i data-lucide="alert-triangle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span id="flagBadgeText">Please check</span>
+                </span>
+              </div>
+              <input type="text" id="flaggedEndTime" value="5:30 PM" class="min-h-[48px] px-md rounded border-2 border-warning bg-warning-container text-on-surface text-body-md tabular-nums">
+              <p class="text-label-md text-on-warning-container">Written in notebook: &#34;5.30&#34; (AI assumed PM)</p>
+              <label class="inline-flex items-center gap-sm min-h-[48px] cursor-pointer">
+                <input type="checkbox" id="chkEndTime" onchange="checkConfirmReady()" class="w-5 h-5 rounded border-outline-strong text-primary focus:ring-primary">
+                <span class="font-label text-label-md text-on-surface" data-i18n="markChecked">I checked 5:30 PM against photo</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <!-- Clear Field -->
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface flex items-center justify-between">
+                <span>Break</span>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container text-label-sm">Clear</span>
+              </span>
+              <input type="text" value="1 h" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md">
+            </label>
+
+            <!-- Not written Field -->
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface flex items-center justify-between">
+                <span>Location</span>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-container text-muted text-label-sm">Not written</span>
+              </span>
+              <input type="text" value="Lake Road Site" class="min-h-[48px] px-md rounded border border-outline-strong bg-surface text-on-surface text-body-md">
+              <span class="text-label-md text-muted">Filled from project default</span>
+            </label>
+          </div>
+
+          <!-- Calculation Box -->
+          <div class="bg-primary-container border border-primary rounded p-md flex items-center justify-between gap-sm">
+            <div>
+              <p class="font-label text-label-md text-on-primary-container">App calculation</p>
+              <p class="font-body text-body-md text-on-primary-container tabular-nums">8 h 30 m × ₹1,200 = ₹10,200</p>
+            </div>
+            <span class="font-headline text-headline-md text-primary tabular-nums">₹10,200</span>
+          </div>
+
+          <!-- Notebook vs App Calculation Conflict Chooser -->
+          <div class="bg-warning-container border border-warning rounded p-md flex flex-col gap-sm">
+            <div class="flex items-center gap-xs text-on-warning-container font-label text-label-md">
+              <i data-lucide="scale" class="w-5 h-5" aria-hidden="true"></i>
+              <span>Notebook total differs from calculation — choose which to use:</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+              <label class="flex items-center gap-sm min-h-[48px] px-md rounded bg-surface border border-outline-strong cursor-pointer">
+                <input type="radio" name="amtChoice" value="app" checked onchange="checkConfirmReady()" class="w-5 h-5 text-primary">
+                <span class="font-label text-label-md text-on-surface tabular-nums">Use app: ₹10,200</span>
+              </label>
+              <label class="flex items-center gap-sm min-h-[48px] px-md rounded bg-surface border border-outline-strong cursor-pointer">
+                <input type="radio" name="amtChoice" value="book" onchange="checkConfirmReady()" class="w-5 h-5 text-primary">
+                <span class="font-label text-label-md text-on-surface tabular-nums">Use notebook: ₹10,000</span>
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- Actions Footer: Add Missed Row + Disabled Confirm until checked -->
+        <div class="bg-surface border border-outline rounded-md p-lg flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-md">
+          <a href="../bill-entry/NewBillManual.html" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-lg rounded border border-outline-strong bg-surface text-primary font-label text-label-lg">
+            <i data-lucide="plus" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-i18n="addMissed">Add missed row</span>
+          </a>
+
+          <a id="confirmBtn" href="../bill-entry/NewBillManual.html" aria-disabled="true" onclick="return document.getElementById(&#39;chkEndTime&#39;).checked;" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-2xl rounded bg-primary text-on-primary font-label text-label-lg opacity-50 cursor-not-allowed">
+            <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+            <span id="confirmBtnText" data-i18n="confirmDisabled">Check flagged fields to confirm</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let zoom = 1;
+    let rot = 0;
+    function zoomPhoto(delta) {
+      zoom = Math.max(0.8, Math.min(2.2, zoom + delta));
+      updateTransform();
+    }
+    function rotatePhoto() {
+      rot = (rot + 90) % 360;
+      updateTransform();
+    }
+    function updateTransform() {
+      document.getElementById('notebookImg').style.transform = `scale(${zoom}) rotate(${rot}deg)`;
+    }
+    function checkConfirmReady() {
+      const checked = document.getElementById('chkEndTime').checked;
+      const btn = document.getElementById('confirmBtn');
+      const txt = document.getElementById('confirmBtnText');
+      if (checked) {
+        btn.setAttribute('aria-disabled', 'false');
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        txt.textContent = lang === 'en' ? 'Confirm & add to bill' : 'உறுதிப்படுத்தி பில்லில் சேர்';
+      } else {
+        btn.setAttribute('aria-disabled', 'true');
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+        txt.textContent = lang === 'en' ? 'Check flagged fields to confirm' : 'குறித்த புலங்களைச் சரிபார்க்கவும்';
+      }
+    }
+    const copy = {
+      en: {
+        pageTitle: "Check notebook photo", pageSub: "Nothing counts in bills until you confirm",
+        addMorePhotos: "Take / add photos", finishLater: "Finish later",
+        photoTitle: "Notebook photo (Page 1)", photoHint: "Tap zoom or rotate if handwriting is sideways.",
+        markChecked: "I checked 5:30 PM against photo", addMissed: "Add missed row",
+        confirmDisabled: "Check flagged fields to confirm"
+      },
+      ta: {
+        pageTitle: "நோட்டுப் படத்தைச் சரிபார்க்கவும்", pageSub: "நீங்கள் உறுதிப்படுத்தும் வரை பில்லில் சேராது",
+        addMorePhotos: "படம் எடு / சேர்", finishLater: "பின்னர் முடிக்கவும்",
+        photoTitle: "நோட்டுப் படம் (பக்கம் 1)", photoHint: "கையெழுத்து சாய்வாக இருந்தால் சுழற்றவும்.",
+        markChecked: "படத்துடன் 5:30 PM சரிபார்த்தேன்", addMissed: "விடுபட்ட வரி சேர்",
+        confirmDisabled: "குறித்த புலங்களைச் சரிபார்க்கவும்"
+      }
+    };
+    let lang = 'en';
+    function toggleLang() {
+      lang = lang === 'en' ? 'ta' : 'en';
+      document.documentElement.lang = lang;
+      document.getElementById('langLabel').textContent = lang === 'en' ? 'தமிழ்' : 'English';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (copy[lang][k]) el.textContent = copy[lang][k];
+      });
+      checkConfirmReady();
+    }
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+  </script>
+
+
+</body></html>
