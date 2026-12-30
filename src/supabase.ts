@@ -13,6 +13,7 @@ import type {
   RateUnit,
   RecordSource,
   RecordStatus,
+  SiteProofPhoto,
   Vehicle,
   WorkRecord,
 } from './types';
@@ -277,7 +278,7 @@ export async function loadWorkspaceFromSupabase(user: User): Promise<SupabaseWor
         note: typeof row.note === 'string' ? row.note : undefined,
       }));
 
-  const bills: Bill[] | undefined = billRes.error
+  const billsRaw: Bill[] | undefined = billRes.error
     ? undefined
     : (billRes.data ?? []).map((row) => ({
         id: String(row.id),
@@ -294,7 +295,34 @@ export async function loadWorkspaceFromSupabase(user: User): Promise<SupabaseWor
         summaryNote: typeof row.summary_note === 'string' ? row.summary_note : undefined,
         items: Array.isArray(row.items) ? (row.items as BillLineItem[]) : [],
         payments: Array.isArray(row.payments) ? (row.payments as PaymentEntry[]) : [],
+        siteProofs: Array.isArray(row.site_proofs) ? (row.site_proofs as SiteProofPhoto[]) : undefined,
       }));
+
+  // Refresh signed URLs for any site proof photos stored in private Supabase Storage
+  const bills: Bill[] | undefined = billsRaw
+    ? await Promise.all(
+        billsRaw.map(async (bill) => {
+          if (!bill.siteProofs || bill.siteProofs.length === 0) return bill;
+          const refreshed = await Promise.all(
+            bill.siteProofs.map(async (proof) => {
+              if (!proof.storagePath) return proof;
+              try {
+                const { data } = await client.storage
+                  .from('site-proofs')
+                  .createSignedUrl(proof.storagePath, 60 * 60);
+                if (data?.signedUrl) {
+                  return { ...proof, imageUrl: data.signedUrl };
+                }
+              } catch {
+                // Keep existing URL / fallback data URL
+              }
+              return proof;
+            })
+          );
+          return { ...bill, siteProofs: refreshed };
+        })
+      )
+    : undefined;
 
   return { profile, customers, projects, vehicles, operators, records, bills, permissionDeniedTables };
 }
@@ -392,9 +420,27 @@ export async function upsertWorkRecordsToSupabase(userId: string, items: WorkRec
   handleSupabaseTableError('work_records', 'save', error);
 }
 
+function dataUrlToBlob(dataUrl: string): Blob | null {
+  const parts = dataUrl.split(',');
+  if (parts.length !== 2) return null;
+  const mimeMatch = parts[0].match(/data:([^;]+);base64/);
+  const mime = mimeMatch?.[1] || 'image/jpeg';
+  try {
+    const bin = atob(parts[1]);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
+  } catch {
+    return null;
+  }
+}
+
+let missingSiteProofsColumnWarned = false;
+
 export async function upsertBillToSupabase(userId: string, bill: Bill): Promise<void> {
   if (!supabase || deniedTables.has('bills')) return;
-  const { error } = await supabase.from('bills').upsert({
+
+  const basePayload: Record<string, unknown> = {
     id: bill.id,
     user_id: userId,
     bill_number: bill.number,
@@ -410,6 +456,53 @@ export async function upsertBillToSupabase(userId: string, bill: Bill): Promise<
     summary_note: bill.summaryNote ?? null,
     items: bill.items,
     payments: bill.payments,
-  });
+  };
+
+  let proofsForDb: SiteProofPhoto[] | undefined = bill.siteProofs;
+  if (bill.siteProofs && bill.siteProofs.length > 0) {
+    proofsForDb = await Promise.all(
+      bill.siteProofs.map(async (proof) => {
+        if (proof.storagePath || !proof.imageUrl.startsWith('data:')) return proof;
+        const blob = dataUrlToBlob(proof.imageUrl);
+        if (!blob || !supabase) return proof;
+        const storagePath = `${userId}/${bill.id}/${proof.id}.jpg`;
+        try {
+          const { error: upErr } = await supabase.storage
+            .from('site-proofs')
+            .upload(storagePath, blob, { contentType: 'image/jpeg', upsert: true });
+          if (!upErr) {
+            return { ...proof, storagePath, imageUrl: '' };
+          }
+        } catch {
+          // Keep compressed data URL fallback if Storage bucket isn't created yet
+        }
+        return proof;
+      })
+    );
+  }
+
+  const withProofs =
+    proofsForDb && proofsForDb.length > 0
+      ? { ...basePayload, site_proofs: proofsForDb }
+      : basePayload;
+
+  const { error } = await supabase.from('bills').upsert(withProofs);
+  if (
+    error &&
+    'site_proofs' in withProofs &&
+    (error.code === '42703' ||
+      error.code === 'PGRST204' ||
+      String(error.message || '').toLowerCase().includes('site_proofs'))
+  ) {
+    if (!missingSiteProofsColumnWarned) {
+      missingSiteProofsColumnWarned = true;
+      console.warn(
+        'Supabase column "bills.site_proofs" not found yet. Run supabase/add_site_proofs.sql in Supabase Dashboard -> SQL Editor to sync proof photos.'
+      );
+    }
+    const { error: retryErr } = await supabase.from('bills').upsert(basePayload);
+    handleSupabaseTableError('bills', 'save', retryErr);
+    return;
+  }
   handleSupabaseTableError('bills', 'save', error);
 }

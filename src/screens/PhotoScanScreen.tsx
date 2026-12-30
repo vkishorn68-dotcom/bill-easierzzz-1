@@ -285,9 +285,7 @@ export function PhotoScanScreen() {
   const cameraInputRef = useRef<HTMLInputElement | null>(null);
   const replaceInputRef = useRef<HTMLInputElement | null>(null);
 
-  const [scanMode, setScanMode] = useState<ScanMode>(
-    state.billTemplate.category && state.billTemplate.category !== 'work' ? 'market' : 'work'
-  );
+  const [scanMode, setScanMode] = useState<ScanMode>('work');
   const [scanQuality, setScanQuality] = useState<ScanQuality>('turbo');
   const [photos, setPhotos] = useState<ScanPhotoItem[]>([]);
   const [activePhotoId, setActivePhotoId] = useState<string | null>(null);

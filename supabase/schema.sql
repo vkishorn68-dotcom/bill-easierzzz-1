@@ -102,6 +102,7 @@ create table if not exists public.bills (
   summary_note text,
   items jsonb not null default '[]'::jsonb,
   payments jsonb not null default '[]'::jsonb,
+  site_proofs jsonb not null default '[]'::jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

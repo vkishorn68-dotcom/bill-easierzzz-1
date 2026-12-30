@@ -6,6 +6,7 @@ import scanNotebookStreamHandler from "./api/scan-notebook-stream.js";
 import scanNotebookHandler from "./api/scan-notebook.js";
 import calculateBillHandler from "./api/calculate-bill.js";
 import healthHandler from "./api/health.js";
+import readPhotoLocationHandler from "./api/read-photo-location.js";
 
 dotenv.config();
 
@@ -30,6 +31,10 @@ app.get("/api/health", (req, res) => {
 
 app.post("/api/calculate-bill", (req, res) => {
   calculateBillHandler(req, res);
+});
+
+app.post("/api/read-photo-location", (req, res) => {
+  void readPhotoLocationHandler(req, res);
 });
 
 async function startServer() {

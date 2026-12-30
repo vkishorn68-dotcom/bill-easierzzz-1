@@ -16,9 +16,10 @@ import {
   Truck,
 } from 'lucide-react';
 import { LanguageToggle } from '../components/LanguageToggle';
+import { SiteProofSection } from '../components/SiteProofSection';
 import { BILL_CATEGORY_ORDER, BILL_PRESETS, isMarketplaceCategory } from '../data/seed';
 import { useApp } from '../store';
-import type { BillCategory, BillLineItem, CustomBillField } from '../types';
+import type { BillCategory, BillLineItem, CustomBillField, SiteProofPhoto } from '../types';
 import { applyRounding, formatINR, todayDDMMYYYY } from '../utils';
 
 const CAT_ICON_MAP: Record<BillCategory, typeof Truck> = {
@@ -81,19 +82,32 @@ export function NewBillScreen() {
     draftPreset,
     navigate,
     saveBillFromEditor,
-    applyBillPreset,
     addCustomer,
     addProject,
     addVehicle,
   } = useApp();
   const t = COPY[state.lang];
-  const tpl = state.billTemplate;
 
   const [category, setCategory] = useState<BillCategory>(
-    draftPreset?.category ?? tpl.category ?? 'work'
+    draftPreset?.category ?? 'work'
   );
   const isMarket = isMarketplaceCategory(category);
   const activePreset = BILL_PRESETS[category];
+  const tpl =
+    state.billTemplate.category === category
+      ? state.billTemplate
+      : {
+          ...activePreset.template,
+          headerTheme: state.billTemplate.headerTheme,
+          address: state.billTemplate.address,
+          gstin: state.billTemplate.gstin,
+          paymentDetails: state.billTemplate.paymentDetails,
+          showLogo: state.billTemplate.showLogo,
+          showSignature: state.billTemplate.showSignature,
+          signatureLabel:
+            state.billTemplate.signatureLabel || activePreset.template.signatureLabel,
+          customFields: activePreset.template.customFields.map((f) => ({ ...f })),
+        };
 
   const [customer, setCustomer] = useState(
     draftPreset?.customer || (!isMarket ? state.customers[0]?.name || '' : '')
@@ -138,6 +152,9 @@ export function NewBillScreen() {
       ? draftPreset.customFields
       : tpl.customFields.map((f) => ({ ...f }))
   );
+  const [siteProofs, setSiteProofs] = useState<SiteProofPhoto[]>(
+    draftPreset?.siteProofs && draftPreset.siteProofs.length > 0 ? draftPreset.siteProofs : []
+  );
 
   const [quickAdd, setQuickAdd] = useState<'customer' | 'project' | 'vehicle' | null>(null);
   const [quickName, setQuickName] = useState('');
@@ -145,7 +162,6 @@ export function NewBillScreen() {
 
   const handleSelectCategory = (nextCat: BillCategory) => {
     setCategory(nextCat);
-    applyBillPreset(nextCat, true);
     const nextPreset = BILL_PRESETS[nextCat];
     setTaxPercent(nextPreset.template.enableTax ? nextPreset.template.defaultTaxPercent : 0);
     setNotes(nextPreset.template.termsText || '');
@@ -241,6 +257,7 @@ export function NewBillScreen() {
       taxPercent: tpl.enableTax ? taxPercent : 0,
       notes,
       customFields,
+      siteProofs: siteProofs.length > 0 ? siteProofs : undefined,
     });
     if (issueNow) {
       navigate('documents', { billId: bill.id });
@@ -284,7 +301,16 @@ export function NewBillScreen() {
       </header>
 
       <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-4 flex flex-col gap-4 pb-12">
-        {/* Mode Switch */}
+        {/* Optional Site Proof Photo & GPS Coordinates (above Scan photo) */}
+        <SiteProofSection
+          proofs={siteProofs}
+          onChange={setSiteProofs}
+          onPlaceDetected={(placeName) => {
+            setProject(placeName);
+          }}
+        />
+
+        {/* Mode Switch (Enter manually / Scan notebook photo underneath) */}
         <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="bg-primary text-on-primary border border-primary rounded-md p-3 flex items-center gap-3 min-h-[48px]">
             <Keyboard className="w-5 h-5 shrink-0" aria-hidden="true" />

@@ -6,6 +6,7 @@ import {
   FileEdit,
   FileText,
   IndianRupee,
+  MapPin,
   Plus,
   SlidersHorizontal,
 } from 'lucide-react';
@@ -237,6 +238,18 @@ export function BillsScreen() {
                     <IndianRupee className="w-5 h-5" aria-hidden="true" />
                     <span>Add payment</span>
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate('documents', { billId: bill.id, focusProof: true })}
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-3.5 rounded border border-outline-strong bg-surface text-primary font-label text-label-md font-semibold hover:bg-surface-container-low whitespace-nowrap cursor-pointer"
+                  >
+                    <MapPin className="w-4 h-4" aria-hidden="true" />
+                    <span>
+                      {bill.siteProofs && bill.siteProofs.length > 0
+                        ? `Photo (${bill.siteProofs.length})`
+                        : 'Photo & GPS'}
+                    </span>
+                  </button>
                 </div>
               </article>
             );
@@ -275,13 +288,25 @@ export function BillsScreen() {
                     {formatINR(bill.total)}
                   </span>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => openEditBill(bill)}
                     className="flex-1 inline-flex items-center justify-center min-h-[48px] px-4 rounded border border-outline-strong bg-surface text-primary font-label text-label-lg font-semibold hover:bg-surface-container-low cursor-pointer"
                   >
                     Edit &amp; issue
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate('documents', { billId: bill.id, focusProof: true })}
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-3.5 rounded border border-outline-strong bg-surface text-primary font-label text-label-md font-semibold hover:bg-surface-container-low whitespace-nowrap cursor-pointer"
+                  >
+                    <MapPin className="w-4 h-4" aria-hidden="true" />
+                    <span>
+                      {bill.siteProofs && bill.siteProofs.length > 0
+                        ? `Photo (${bill.siteProofs.length})`
+                        : 'Photo & GPS'}
+                    </span>
                   </button>
                   <button
                     type="button"
@@ -309,14 +334,28 @@ export function BillsScreen() {
                     {bill.date} • {formatINR(bill.total)}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => navigate('documents', { billId: bill.id })}
-                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm font-semibold shrink-0 whitespace-nowrap cursor-pointer"
-                >
-                  <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                  <span>Paid</span>
-                </button>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => navigate('documents', { billId: bill.id, focusProof: true })}
+                    className="inline-flex items-center gap-1 min-h-[34px] px-2.5 rounded border border-outline-strong bg-surface text-primary font-label text-label-sm font-semibold hover:bg-surface-container-low whitespace-nowrap cursor-pointer"
+                  >
+                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>
+                      {bill.siteProofs && bill.siteProofs.length > 0
+                        ? `Photo (${bill.siteProofs.length})`
+                        : 'Photo & GPS'}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate('documents', { billId: bill.id })}
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm font-semibold shrink-0 whitespace-nowrap cursor-pointer"
+                  >
+                    <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                    <span>Paid</span>
+                  </button>
+                </div>
               </article>
             );
           }

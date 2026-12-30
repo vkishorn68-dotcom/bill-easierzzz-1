@@ -149,6 +149,19 @@ export interface BillTemplate {
   customFields: CustomBillField[];
 }
 
+export interface SiteProofPhoto {
+  id: string;
+  imageUrl: string;
+  storagePath?: string;
+  capturedAt: string;
+  latitude?: number;
+  longitude?: number;
+  altitude?: number | null;
+  accuracy?: number;
+  placeName?: string;
+  note?: string;
+}
+
 export interface Bill {
   id: string;
   number: string;
@@ -171,6 +184,7 @@ export interface Bill {
   taxPercent?: number;
   notes?: string;
   customFields?: CustomBillField[];
+  siteProofs?: SiteProofPhoto[];
 }
 
 export interface ScannedFieldRow {

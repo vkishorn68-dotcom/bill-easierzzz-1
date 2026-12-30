@@ -30,6 +30,7 @@ import type {
   Project,
   ScannedFieldRow,
   ScreenId,
+  SiteProofPhoto,
   Vehicle,
   WorkRecord,
 } from './types';
@@ -65,10 +66,13 @@ interface AppContextValue {
     taxPercent?: number;
     notes?: string;
     customFields?: CustomBillField[];
+    siteProofs?: SiteProofPhoto[];
   } | null;
   toast: string | null;
   showToast: (msg: string) => void;
-  navigate: (screen: ScreenId, options?: { billId?: string }) => void;
+  focusProofPending: boolean;
+  clearFocusProof: () => void;
+  navigate: (screen: ScreenId, options?: { billId?: string; focusProof?: boolean }) => void;
   toggleLang: () => void;
   setLang: (lang: Language) => void;
   updateBusiness: (patch: Partial<BusinessProfile>) => void;
@@ -84,6 +88,7 @@ interface AppContextValue {
   addOperator: (name: string, vehicleLabel: string) => Operator;
   addPayment: (billId: string, amount: number, method: string, note?: string) => void;
   cancelBill: (billId: string) => void;
+  updateBillSiteProofs: (billId: string, siteProofs: SiteProofPhoto[], detectedPlace?: string) => void;
   saveBillFromEditor: (params: {
     editingBillId?: string;
     category?: BillCategory;
@@ -100,6 +105,7 @@ interface AppContextValue {
     taxPercent?: number;
     notes?: string;
     customFields?: CustomBillField[];
+    siteProofs?: SiteProofPhoto[];
   }) => Bill;
   updateBillTemplate: (patch: Partial<BillTemplate>) => void;
   applyBillPreset: (category: BillCategory, keepBranding?: boolean) => void;
@@ -276,12 +282,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }, 3200);
   };
 
-  const navigate = (screen: ScreenId, options?: { billId?: string }) => {
+  const [focusProofPending, setFocusProofPending] = useState(false);
+
+  const clearFocusProof = () => setFocusProofPending(false);
+
+  const navigate = (screen: ScreenId, options?: { billId?: string; focusProof?: boolean }) => {
     if (options?.billId) {
       setActiveBillId(options.billId);
     }
+    setFocusProofPending(Boolean(options?.focusProof));
     setActiveScreen(screen);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!options?.focusProof) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const toggleLang = () => {
@@ -525,6 +538,38 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     showToast(state.lang === 'ta' ? 'பில் ரத்து செய்யப்பட்டது' : 'Bill cancelled');
   };
 
+  const updateBillSiteProofs = (
+    billId: string,
+    siteProofs: SiteProofPhoto[],
+    detectedPlace?: string
+  ) => {
+    const normalized = siteProofs.length > 0 ? siteProofs : undefined;
+    const existing = state.bills.find((b) => b.id === billId);
+    const nextProject =
+      detectedPlace && existing && !existing.project.trim()
+        ? detectedPlace
+        : existing?.project;
+    setState((prev) => ({
+      ...prev,
+      bills: prev.bills.map((b) =>
+        b.id === billId
+          ? {
+              ...b,
+              siteProofs: normalized,
+              ...(detectedPlace && !b.project.trim() ? { project: detectedPlace } : {}),
+            }
+          : b
+      ),
+    }));
+    if (authUser && existing) {
+      void upsertBillToSupabase(authUser.id, {
+        ...existing,
+        siteProofs: normalized,
+        project: nextProject ?? existing.project,
+      });
+    }
+  };
+
   const saveBillFromEditor: AppContextValue['saveBillFromEditor'] = ({
     editingBillId,
     category,
@@ -541,8 +586,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     taxPercent = 0,
     notes,
     customFields,
+    siteProofs,
   }) => {
-    const resolvedCategory: BillCategory = category ?? state.billTemplate.category ?? 'work';
+    const resolvedCategory: BillCategory = category ?? 'work';
     const isMarket = isMarketplaceCategory(resolvedCategory);
     const subtotal = items.reduce((sum, it) => sum + it.netHours * it.rate, 0);
     const afterDiscount = Math.max(0, subtotal + extraExpenses - discount);
@@ -567,6 +613,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       notes: notes?.trim() ? notes.trim() : undefined,
       customFields:
         customFields && customFields.length > 0 ? customFields : undefined,
+      siteProofs: siteProofs && siteProofs.length > 0 ? siteProofs : undefined,
     };
 
     let savedBill: Bill;
@@ -678,7 +725,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const openNewBillForCategory = (category: BillCategory) => {
-    applyBillPreset(category, true);
     setDraftPreset({
       category,
       customer: '',
@@ -705,7 +751,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const openEditBill = (bill: Bill) => {
     const cat = bill.category ?? 'work';
-    applyBillPreset(cat, true);
     setDraftPreset({
       category: cat,
       customer: bill.customer,
@@ -721,12 +766,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       taxPercent: bill.taxPercent,
       notes: bill.notes,
       customFields: bill.customFields,
+      siteProofs: bill.siteProofs,
     });
     navigate('new-bill');
   };
 
   const addRecordToBill = (record: WorkRecord) => {
     setDraftPreset({
+      category: 'work',
       customer: record.customer,
       project: record.project,
       vehicle: record.vehicle,
@@ -823,6 +870,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
 
     setDraftPreset({
+      category: 'work',
       customer: meta.customer,
       project: meta.project,
       vehicle: meta.vehicle,
@@ -847,7 +895,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     taxPercent,
     paidAmount,
   }) => {
-    applyBillPreset(category, true);
     setState((prev) => ({
       ...prev,
       photoQueue: [],
@@ -953,6 +1000,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         draftPreset,
         toast,
         showToast,
+        focusProofPending,
+        clearFocusProof,
         navigate,
         toggleLang,
         setLang,
@@ -964,6 +1013,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         addOperator,
         addPayment,
         cancelBill,
+        updateBillSiteProofs,
         saveBillFromEditor,
         updateBillTemplate,
         applyBillPreset,

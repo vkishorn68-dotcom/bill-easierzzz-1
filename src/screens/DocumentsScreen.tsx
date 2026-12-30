@@ -1,6 +1,8 @@
-import { useState } from 'react';
-import { ArrowLeft, Download, FileText, Loader2, Plus, Printer, SlidersHorizontal } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, Download, ExternalLink, FileText, Loader2, MapPin, Plus, Printer, SlidersHorizontal } from 'lucide-react';
 import { BRAND_LOGO_URL } from '../components/BrandMark';
+import { SiteProofSection } from '../components/SiteProofSection';
+import { BILL_PRESETS } from '../data/seed';
 import { useApp } from '../store';
 import {
   calcBillBalance,
@@ -15,13 +17,32 @@ import {
 type DocTab = 'a4' | 'summary' | 'excel';
 
 export function DocumentsScreen() {
-  const { state, activeBillId, navigate, showToast } = useApp();
+  const {
+    state,
+    activeBillId,
+    focusProofPending,
+    clearFocusProof,
+    navigate,
+    showToast,
+    updateBillSiteProofs,
+  } = useApp();
   const [tab, setTab] = useState<DocTab>('a4');
   const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const proofEditorRef = useRef<HTMLDivElement | null>(null);
 
   const bill =
     state.bills.find((b) => b.id === activeBillId) ??
     state.bills[0];
+
+  useEffect(() => {
+    if (focusProofPending && bill) {
+      setTab('a4');
+      window.setTimeout(() => {
+        proofEditorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
+      clearFocusProof();
+    }
+  }, [focusProofPending, bill, clearFocusProof]);
 
   if (!bill) {
     return (
@@ -66,7 +87,22 @@ export function DocumentsScreen() {
     );
   }
 
-  const tpl = state.billTemplate;
+  const billCategory = bill.category ?? 'work';
+  const tpl =
+    state.billTemplate.category === billCategory
+      ? state.billTemplate
+      : {
+          ...BILL_PRESETS[billCategory].template,
+          headerTheme: state.billTemplate.headerTheme,
+          address: state.billTemplate.address,
+          gstin: state.billTemplate.gstin,
+          paymentDetails: state.billTemplate.paymentDetails,
+          showLogo: state.billTemplate.showLogo,
+          showSignature: state.billTemplate.showSignature,
+          signatureLabel:
+            state.billTemplate.signatureLabel || BILL_PRESETS[billCategory].template.signatureLabel,
+          customFields: BILL_PRESETS[billCategory].template.customFields.map((f) => ({ ...f })),
+        };
   const headerThemeClass =
     tpl.headerTheme === 'navy'
       ? 'bg-primary border-amber'
@@ -170,6 +206,22 @@ export function DocumentsScreen() {
           <div className="flex flex-wrap gap-2">
             {(tab === 'a4' || tab === 'summary') && (
               <>
+                {tab === 'a4' && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      proofEditorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                    }
+                    className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded border border-outline-strong bg-surface text-on-surface font-label text-label-md font-semibold hover:bg-surface-container-low cursor-pointer"
+                  >
+                    <MapPin className="w-4 h-4 text-primary" aria-hidden="true" />
+                    <span>
+                      {bill.siteProofs && bill.siteProofs.length > 0
+                        ? `Photo & GPS (${bill.siteProofs.length})`
+                        : 'Add Photo & GPS'}
+                    </span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => navigate('bill-format')}
@@ -349,7 +401,7 @@ export function DocumentsScreen() {
                   </thead>
                   <tbody className="divide-y divide-outline">
                     {bill.items.map((item) => {
-                      const isMarketBill = Boolean((bill.category ?? tpl.category ?? 'work') !== 'work');
+                      const isMarketBill = Boolean((bill.category ?? 'work') !== 'work');
                       return (
                         <tr key={item.id}>
                           {tpl.showDate && (
@@ -463,6 +515,87 @@ export function DocumentsScreen() {
                 </div>
               </div>
 
+              {bill.siteProofs && bill.siteProofs.length > 0 && (
+                <div className="border-t border-outline pt-4 flex flex-col gap-3">
+                  <div className="flex items-center gap-2 text-primary">
+                    <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <p className="font-label text-label-md font-semibold uppercase tracking-wide">
+                      Site Work Proof (Photo &amp; GPS)
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {bill.siteProofs.map((proof, idx) => {
+                      const hasCoords =
+                        typeof proof.latitude === 'number' &&
+                        Number.isFinite(proof.latitude) &&
+                        typeof proof.longitude === 'number' &&
+                        Number.isFinite(proof.longitude);
+                      const mapUrl = hasCoords
+                        ? `https://maps.google.com/?q=${proof.latitude},${proof.longitude}`
+                        : '';
+                      return (
+                        <div
+                          key={proof.id}
+                          className="flex gap-3 p-2.5 rounded border border-outline bg-surface-container-low break-inside-avoid"
+                        >
+                          <img
+                            src={proof.imageUrl}
+                            alt={`Site proof ${idx + 1}`}
+                            className="w-24 h-20 object-cover rounded border border-outline shrink-0 bg-surface"
+                          />
+                          <div className="min-w-0 flex-1 flex flex-col gap-0.5 text-label-sm">
+                            <p className="font-semibold text-on-surface truncate">
+                              Photo {idx + 1}
+                              {proof.capturedAt ? ` • ${proof.capturedAt}` : ''}
+                            </p>
+                            {proof.placeName && (
+                              <p className="font-semibold text-primary">
+                                Place: {proof.placeName}
+                              </p>
+                            )}
+                            {hasCoords ? (
+                              <>
+                                <p className="text-muted tabular-nums">
+                                  Lat: {proof.latitude!.toFixed(6)}
+                                </p>
+                                <p className="text-muted tabular-nums">
+                                  Lng: {proof.longitude!.toFixed(6)}
+                                </p>
+                                <p className="text-muted tabular-nums">
+                                  Alt:{' '}
+                                  {typeof proof.altitude === 'number' && Number.isFinite(proof.altitude)
+                                    ? `${Math.round(proof.altitude)} m`
+                                    : '—'}
+                                  {typeof proof.accuracy === 'number' && Number.isFinite(proof.accuracy)
+                                    ? ` (±${Math.round(proof.accuracy)} m)`
+                                    : ''}
+                                </p>
+                              </>
+                            ) : (
+                              <p className="text-muted">No GPS coordinates attached</p>
+                            )}
+                            {proof.note && (
+                              <p className="text-on-surface line-clamp-2">{proof.note}</p>
+                            )}
+                            {hasCoords && (
+                              <a
+                                href={mapUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-primary font-semibold hover:underline mt-0.5 w-fit"
+                              >
+                                <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                <span>View on Google Maps</span>
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               {tpl.showSignature && (
                 <div className="flex justify-end pt-8">
                   <div className="border-t border-outline-strong w-48 text-center pt-1.5 text-label-md text-muted">
@@ -472,6 +605,20 @@ export function DocumentsScreen() {
               )}
             </div>
           </section>
+        )}
+
+        {tab === 'a4' && (
+          <div ref={proofEditorRef} className="no-print max-w-3xl mx-auto w-full">
+            <SiteProofSection
+              proofs={bill.siteProofs ?? []}
+              onChange={(next) => updateBillSiteProofs(bill.id, next)}
+              onPlaceDetected={(placeName, latestProofs) => {
+                if (!bill.project.trim()) {
+                  updateBillSiteProofs(bill.id, latestProofs, placeName);
+                }
+              }}
+            />
+          </div>
         )}
 
         {/* PROJECT SUMMARY PDF */}

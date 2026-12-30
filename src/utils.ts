@@ -1,6 +1,7 @@
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import * as XLSX from 'xlsx';
+import { BILL_PRESETS } from './data/seed';
 import type { Bill, BillHeaderTheme, BillTemplate, BusinessProfile, HourRounding } from './types';
 
 function headerThemeRgb(theme: BillHeaderTheme = 'black'): {
@@ -114,6 +115,49 @@ async function loadBrandLogo(): Promise<LoadedLogo | null> {
   }
 }
 
+async function loadProofImageForPdf(
+  url: string
+): Promise<{ dataUrl: string; format: 'JPEG' | 'PNG'; width: number; height: number } | null> {
+  if (!url) return null;
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      if (!url.startsWith('data:')) {
+        el.crossOrigin = 'anonymous';
+      }
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('Could not load proof photo'));
+      el.src = url;
+    });
+    const natW = img.naturalWidth || 320;
+    const natH = img.naturalHeight || 240;
+
+    if (url.startsWith('data:image/jpeg') || url.startsWith('data:image/jpg')) {
+      return { dataUrl: url, format: 'JPEG', width: natW, height: natH };
+    }
+    if (url.startsWith('data:image/png')) {
+      return { dataUrl: url, format: 'PNG', width: natW, height: natH };
+    }
+
+    const maxDim = 900;
+    const scale = Math.min(1, maxDim / Math.max(natW, natH));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(natW * scale));
+    canvas.height = Math.max(1, Math.round(natH * scale));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return {
+      dataUrl: canvas.toDataURL('image/jpeg', 0.78),
+      format: 'JPEG',
+      width: canvas.width,
+      height: canvas.height,
+    };
+  } catch {
+    return null;
+  }
+}
+
 function drawPdfHeader(
   doc: jsPDF,
   logo: LoadedLogo | null,
@@ -205,21 +249,37 @@ export async function exportBillToPdf(
   const paid = calcBillPaid(bill);
   const balance = calcBillBalance(bill);
 
-  const isMarket = Boolean((bill.category ?? template?.category ?? 'work') !== 'work');
-  const showDate = template ? template.showDate : !isMarket;
-  const showTimeRange = template ? template.showTimeRange : true;
-  const showBreak = template ? template.showBreak : !isMarket;
-  const showUnit = Boolean(template?.showUnit ?? isMarket);
-  const showMetaCode = Boolean(template?.showMetaCode);
-  const showProject = template ? template.showProject : !isMarket;
-  const showVehicleOp = template ? template.showVehicleOperator : !isMarket;
-  const showAdvance = template ? template.showAdvance : true;
-  const itemLabel = template?.itemLabel || (isMarket ? 'Item Name' : 'Work Details');
-  const qtyLabel = template?.qtyLabel || (isMarket ? 'Qty' : 'Net Hrs');
-  const unitLabel = template?.unitLabel || 'Unit';
-  const metaCodeLabel = template?.metaCodeLabel || 'Code';
-  const rateColLabel = template?.rateLabel || 'Rate';
-  const billTitle = (template?.title || (isMarket ? 'MARKET BILL' : 'WORK BILL')).toUpperCase();
+  const billCategory = bill.category ?? 'work';
+  const isMarket = billCategory !== 'work';
+  const effectiveTemplate: BillTemplate | undefined = template
+    ? template.category === billCategory
+      ? template
+      : {
+          ...BILL_PRESETS[billCategory].template,
+          headerTheme: template.headerTheme,
+          address: template.address,
+          gstin: template.gstin,
+          paymentDetails: template.paymentDetails,
+          showLogo: template.showLogo,
+          showSignature: template.showSignature,
+          signatureLabel: template.signatureLabel || BILL_PRESETS[billCategory].template.signatureLabel,
+          customFields: BILL_PRESETS[billCategory].template.customFields.map((f) => ({ ...f })),
+        }
+    : undefined;
+  const showDate = effectiveTemplate ? effectiveTemplate.showDate : !isMarket;
+  const showTimeRange = effectiveTemplate ? effectiveTemplate.showTimeRange : true;
+  const showBreak = effectiveTemplate ? effectiveTemplate.showBreak : !isMarket;
+  const showUnit = Boolean(effectiveTemplate?.showUnit ?? isMarket);
+  const showMetaCode = Boolean(effectiveTemplate?.showMetaCode);
+  const showProject = effectiveTemplate ? effectiveTemplate.showProject : !isMarket;
+  const showVehicleOp = effectiveTemplate ? effectiveTemplate.showVehicleOperator : !isMarket;
+  const showAdvance = effectiveTemplate ? effectiveTemplate.showAdvance : true;
+  const itemLabel = effectiveTemplate?.itemLabel || (isMarket ? 'Item Name' : 'Work Details');
+  const qtyLabel = effectiveTemplate?.qtyLabel || (isMarket ? 'Qty' : 'Net Hrs');
+  const unitLabel = effectiveTemplate?.unitLabel || 'Unit';
+  const metaCodeLabel = effectiveTemplate?.metaCodeLabel || 'Code';
+  const rateColLabel = effectiveTemplate?.rateLabel || 'Rate';
+  const billTitle = (effectiveTemplate?.title || (isMarket ? 'MARKET BILL' : 'WORK BILL')).toUpperCase();
 
   drawPdfHeader(
     doc,
@@ -270,7 +330,7 @@ export async function exportBillToPdf(
   // Custom fields strip (if any defined on bill or template)
   const fieldsToRender = (bill.customFields && bill.customFields.length > 0
     ? bill.customFields
-    : template?.customFields ?? []
+    : effectiveTemplate?.customFields ?? []
   ).filter((f) => f.label.trim());
 
   if (fieldsToRender.length > 0) {
@@ -368,7 +428,7 @@ export async function exportBillToPdf(
   }
   if (extra > 0) {
     summaryLines.push({
-      label: bill.extraExpensesLabel || template?.extraExpensesLabel || 'Extra expenses',
+      label: bill.extraExpensesLabel || effectiveTemplate?.extraExpensesLabel || 'Extra expenses',
       value: `+ ${formatRsPdf(extra)}`,
     });
   }
@@ -435,7 +495,7 @@ export async function exportBillToPdf(
     leftFooterY += 6 + wrapped.length * 4;
   }
 
-  const notesText = bill.notes || template?.termsText || '';
+  const notesText = bill.notes || effectiveTemplate?.termsText || '';
   if (notesText) {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9);
@@ -450,6 +510,7 @@ export async function exportBillToPdf(
 
   // Payment history
   const belowBoxesY = Math.max(boxY + boxHeight + 8, leftFooterY + 16);
+  let afterPaymentsY = belowBoxesY;
   if (bill.payments.length > 0 && belowBoxesY < 260) {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9.5);
@@ -463,6 +524,152 @@ export async function exportBillToPdf(
       headStyles: { fillColor: [27, 127, 59], fontSize: 9 },
       bodyStyles: { fontSize: 9 },
       margin: { left: 14, right: 14 },
+    });
+    const payEndY = (doc as jsPDF & { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY;
+    if (typeof payEndY === 'number') {
+      afterPaymentsY = payEndY + 8;
+    }
+  }
+
+  // Optional Site Work Proof (Photo & GPS) — only included on A4 PDF when attached
+  const siteProofs = bill.siteProofs ?? [];
+  if (siteProofs.length > 0) {
+    const loadedPhotos = await Promise.all(
+      siteProofs.map((p) => loadProofImageForPdf(p.imageUrl))
+    );
+    const cardH = 35;
+    const cardGap = 4;
+    const headerH = 8;
+    let proofY = afterPaymentsY;
+
+    if (proofY + headerH + cardH > 260) {
+      doc.addPage();
+      proofY = 18;
+    }
+
+    const drawProofHeading = (y: number) => {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      doc.setTextColor(...colors.fill);
+      doc.text('SITE WORK PROOF (PHOTO & GPS)', 14, y);
+      doc.setDrawColor(218, 224, 232);
+      doc.line(14, y + 2, pageWidth - 14, y + 2);
+    };
+
+    drawProofHeading(proofY);
+    proofY += headerH;
+
+    siteProofs.forEach((proof, idx) => {
+      if (proofY + cardH > 260) {
+        doc.addPage();
+        proofY = 18;
+        drawProofHeading(proofY);
+        proofY += headerH;
+      }
+
+      const cardW = pageWidth - 28;
+      doc.setFillColor(247, 248, 250);
+      doc.setDrawColor(218, 224, 232);
+      doc.roundedRect(14, proofY, cardW, cardH, 1.5, 1.5, 'FD');
+
+      const imgBoxX = 17;
+      const imgBoxY = proofY + 3;
+      const imgBoxW = 36;
+      const imgBoxH = cardH - 6;
+      const loaded = loadedPhotos[idx];
+      if (loaded) {
+        const ratio = Math.min(imgBoxW / loaded.width, imgBoxH / loaded.height);
+        const drawW = loaded.width * ratio;
+        const drawH = loaded.height * ratio;
+        const dx = imgBoxX + (imgBoxW - drawW) / 2;
+        const dy = imgBoxY + (imgBoxH - drawH) / 2;
+        doc.addImage(loaded.dataUrl, loaded.format, dx, dy, drawW, drawH);
+      } else {
+        doc.setFillColor(235, 239, 245);
+        doc.rect(imgBoxX, imgBoxY, imgBoxW, imgBoxH, 'F');
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.5);
+        doc.setTextColor(102, 112, 133);
+        doc.text('Photo unavailable', imgBoxX + imgBoxW / 2, imgBoxY + imgBoxH / 2 + 1, {
+          align: 'center',
+        });
+      }
+
+      const textX = imgBoxX + imgBoxW + 5;
+      const maxTextW = cardW - (imgBoxW + 14);
+      let lineY = proofY + 7;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(16, 24, 40);
+      const capturedText = safePdfText(proof.capturedAt, '');
+      doc.text(
+        capturedText ? `Photo ${idx + 1}  |  ${capturedText}` : `Photo ${idx + 1}`,
+        textX,
+        lineY
+      );
+      lineY += 5;
+
+      const cleanPlace = (proof.placeName || '').trim();
+      if (cleanPlace) {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.4);
+        doc.setTextColor(...colors.fill);
+        const placeLines = doc.splitTextToSize(`Place: ${cleanPlace}`, maxTextW).slice(0, 1);
+        doc.text(placeLines, textX, lineY);
+        lineY += 4.6;
+      }
+
+      const hasCoords =
+        typeof proof.latitude === 'number' &&
+        Number.isFinite(proof.latitude) &&
+        typeof proof.longitude === 'number' &&
+        Number.isFinite(proof.longitude);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.2);
+      if (hasCoords) {
+        const latStr = proof.latitude!.toFixed(6);
+        const lngStr = proof.longitude!.toFixed(6);
+        const altStr =
+          typeof proof.altitude === 'number' && Number.isFinite(proof.altitude)
+            ? `${Math.round(proof.altitude)} m`
+            : '-';
+        const accStr =
+          typeof proof.accuracy === 'number' && Number.isFinite(proof.accuracy)
+            ? `  (+/-${Math.round(proof.accuracy)} m)`
+            : '';
+        doc.setTextColor(71, 84, 103);
+        doc.text(`Lat: ${latStr}   Lng: ${lngStr}   Alt: ${altStr}${accStr}`, textX, lineY);
+        lineY += 4.6;
+      } else {
+        doc.setTextColor(102, 112, 133);
+        doc.text('No GPS coordinates attached', textX, lineY);
+        lineY += 4.6;
+      }
+
+      const cleanNote = (proof.note || '').trim();
+      if (cleanNote) {
+        doc.setTextColor(16, 24, 40);
+        const noteLines = doc
+          .splitTextToSize(`Note: ${cleanNote}`, maxTextW)
+          .slice(0, cleanPlace ? 1 : 2);
+        doc.text(noteLines, textX, lineY);
+        lineY += noteLines.length * 4;
+      }
+
+      if (hasCoords) {
+        const mapUrl = `https://maps.google.com/?q=${proof.latitude},${proof.longitude}`;
+        doc.setTextColor(18, 53, 91);
+        doc.textWithLink(
+          'Open location on Google Maps',
+          textX,
+          Math.min(lineY + 0.8, proofY + cardH - 3.2),
+          { url: mapUrl }
+        );
+      }
+
+      proofY += cardH + cardGap;
     });
   }
 
@@ -482,12 +689,17 @@ export async function exportBillToPdf(
   }
 
   // Footer
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
-  doc.setTextColor(102, 112, 133);
-  doc.text(`Status: ${bill.status}  |  Generated by Bill Easierzz`, pageWidth / 2, 287, {
-    align: 'center',
-  });
+  const totalPages = doc.getNumberOfPages();
+  for (let p = 1; p <= totalPages; p += 1) {
+    doc.setPage(p);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(102, 112, 133);
+    const pageSuffix = totalPages > 1 ? `  |  Page ${p} of ${totalPages}` : '';
+    doc.text(`Status: ${bill.status}  |  Generated by Bill Easierzz${pageSuffix}`, pageWidth / 2, 287, {
+      align: 'center',
+    });
+  }
 
   const safeNum = bill.number.replace(/[^a-zA-Z0-9_-]/g, '_');
   doc.save(`Bill-${safeNum}.pdf`);
