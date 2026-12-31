@@ -14,11 +14,12 @@ import {
   SlidersHorizontal,
   WifiOff,
 } from 'lucide-react';
+import heroWorksiteImg from '../assets/images/hero_worksite_banner_1798698167662.jpg';
 import { AppShell } from '../components/AppShell';
 import { BrandMark } from '../components/BrandMark';
 import { LanguageToggle } from '../components/LanguageToggle';
 import { useApp } from '../store';
-import { calcBillBalance, formatINR } from '../utils';
+import { calcBillBalance, calcBillPaid, formatINR } from '../utils';
 
 type QaState = 'normal' | 'loading' | 'empty' | 'error' | 'offline';
 
@@ -71,6 +72,11 @@ export function HomeDashboardScreen() {
   );
   const totalUnpaid = issuedUnpaidBills.reduce((sum, b) => sum + calcBillBalance(b), 0);
   const unpaidCustomer = issuedUnpaidBills[0]?.customer || '';
+
+  const activeBills = state.bills.filter((b) => b.status !== 'Cancelled');
+  const totalBilled = activeBills.reduce((sum, b) => sum + b.total, 0);
+  const totalCollected = activeBills.reduce((sum, b) => sum + Math.min(b.total, calcBillPaid(b)), 0);
+  const collectionPct = totalBilled > 0 ? Math.min(100, Math.round((totalCollected / totalBilled) * 100)) : 0;
 
   const reviewRecords = state.records.filter((r) => r.status === 'Needs review');
   const firstReview = reviewRecords[0];
@@ -184,29 +190,40 @@ export function HomeDashboardScreen() {
         {/* Normal & Offline Content */}
         {(qaState === 'normal' || qaState === 'offline') && (
           <>
-            {/* Primary Action Banner */}
-            <section className="bg-primary text-on-primary rounded-md p-5 flex flex-col gap-4">
-              <div>
-                <h2 className="font-title text-title-lg font-semibold">{t.createTitle}</h2>
-                <p className="text-body-md opacity-90">{t.createSub}</p>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => navigate('photo-scan')}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 rounded bg-amber text-on-amber font-label text-label-lg font-semibold hover:opacity-95 cursor-pointer"
-                >
-                  <Camera className="w-5 h-5 shrink-0" aria-hidden="true" />
-                  <span>{t.scanPhoto}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openNewBillFromPreset(null)}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 rounded bg-surface text-primary font-label text-label-lg font-semibold hover:bg-surface-container-low cursor-pointer"
-                >
-                  <Keyboard className="w-5 h-5 shrink-0" aria-hidden="true" />
-                  <span>{t.typeManual}</span>
-                </button>
+            {/* Primary Visual Action Banner */}
+            <section className="fade-up relative overflow-hidden bg-primary text-on-primary rounded-lg shadow-sm">
+              <img
+                src={heroWorksiteImg}
+                alt=""
+                aria-hidden="true"
+                className="hidden sm:block absolute inset-y-0 right-0 w-3/5 h-full object-cover opacity-40"
+              />
+              <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#12355B] via-[#12355B]/90 to-[#12355B]/35" />
+              <div className="relative p-5 sm:p-6 flex flex-col gap-4 max-w-xl">
+                <div>
+                  <h2 className="font-headline text-headline-md font-bold text-white">
+                    {t.createTitle}
+                  </h2>
+                  <p className="text-body-md text-white/85 mt-0.5">{t.createSub}</p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => navigate('photo-scan')}
+                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 rounded-md bg-amber text-on-amber font-label text-label-lg font-semibold hover:brightness-105 cursor-pointer"
+                  >
+                    <Camera className="w-5 h-5 shrink-0" aria-hidden="true" />
+                    <span>{t.scanPhoto}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openNewBillFromPreset(null)}
+                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 rounded-md bg-surface text-primary font-label text-label-lg font-semibold hover:bg-surface-container-low cursor-pointer"
+                  >
+                    <Keyboard className="w-5 h-5 shrink-0" aria-hidden="true" />
+                    <span>{t.typeManual}</span>
+                  </button>
+                </div>
               </div>
             </section>
 
@@ -230,11 +247,11 @@ export function HomeDashboardScreen() {
                   <span>Customize</span>
                 </button>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <button
                   type="button"
                   onClick={() => openNewBillForCategory('supermarket')}
-                  className="min-h-[52px] px-3 rounded border border-outline-strong bg-surface-container-low text-on-surface font-label text-label-sm font-semibold flex items-center gap-2 hover:border-primary hover:text-primary cursor-pointer"
+                  className="card-lift min-h-[54px] px-3 rounded-md border border-outline bg-surface-container-low text-on-surface font-label text-label-sm font-semibold flex items-center gap-2 hover:border-primary hover:text-primary cursor-pointer"
                 >
                   <ShoppingCart className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
                   <span>Supermarket</span>
@@ -242,7 +259,7 @@ export function HomeDashboardScreen() {
                 <button
                   type="button"
                   onClick={() => openNewBillForCategory('grocery')}
-                  className="min-h-[52px] px-3 rounded border border-outline-strong bg-surface-container-low text-on-surface font-label text-label-sm font-semibold flex items-center gap-2 hover:border-primary hover:text-primary cursor-pointer"
+                  className="card-lift min-h-[54px] px-3 rounded-md border border-outline bg-surface-container-low text-on-surface font-label text-label-sm font-semibold flex items-center gap-2 hover:border-primary hover:text-primary cursor-pointer"
                 >
                   <ShoppingBasket className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
                   <span>Groceries</span>
@@ -250,7 +267,7 @@ export function HomeDashboardScreen() {
                 <button
                   type="button"
                   onClick={() => openNewBillForCategory('vegetables')}
-                  className="min-h-[52px] px-3 rounded border border-outline-strong bg-surface-container-low text-on-surface font-label text-label-sm font-semibold flex items-center gap-2 hover:border-primary hover:text-primary cursor-pointer"
+                  className="card-lift min-h-[54px] px-3 rounded-md border border-outline bg-surface-container-low text-on-surface font-label text-label-sm font-semibold flex items-center gap-2 hover:border-primary hover:text-primary cursor-pointer"
                 >
                   <Carrot className="w-4 h-4 shrink-0 text-success" aria-hidden="true" />
                   <span>Vegetables</span>
@@ -258,7 +275,7 @@ export function HomeDashboardScreen() {
                 <button
                   type="button"
                   onClick={() => openNewBillForCategory('medical')}
-                  className="min-h-[52px] px-3 rounded border border-outline-strong bg-surface-container-low text-on-surface font-label text-label-sm font-semibold flex items-center gap-2 hover:border-primary hover:text-primary cursor-pointer"
+                  className="card-lift min-h-[54px] px-3 rounded-md border border-outline bg-surface-container-low text-on-surface font-label text-label-sm font-semibold flex items-center gap-2 hover:border-primary hover:text-primary cursor-pointer"
                 >
                   <Pill className="w-4 h-4 shrink-0 text-error" aria-hidden="true" />
                   <span>Medical</span>
@@ -266,9 +283,49 @@ export function HomeDashboardScreen() {
               </div>
             </section>
 
+            {/* Live Collection Progress Bar (Real bill totals) */}
+            {activeBills.length > 0 && (
+              <button
+                type="button"
+                onClick={() => navigate('bills')}
+                className="card-lift text-left bg-surface border border-outline rounded-md p-4 flex flex-col gap-2.5 cursor-pointer hover:border-primary"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className="flex items-center gap-2 text-label-md">
+                    <span className="font-semibold text-on-surface">
+                      {state.lang === 'ta' ? 'வசூல் நிலை' : 'Payment collection'}
+                    </span>
+                    <span className="text-muted">·</span>
+                    <span className="text-muted tabular-nums">
+                      {activeBills.length} {activeBills.length === 1 ? 'bill' : 'bills'}
+                    </span>
+                  </div>
+                  <span className="font-mono font-semibold text-primary tabular-nums text-label-md">
+                    {collectionPct}% collected
+                  </span>
+                </div>
+                <div className="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-success transition-all duration-500"
+                    style={{ width: `${collectionPct}%` }}
+                  />
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-label-sm text-muted tabular-nums">
+                  <span>
+                    {state.lang === 'ta' ? 'பெற்றது' : 'Collected'}:{' '}
+                    <strong className="text-success font-semibold">{formatINR(totalCollected)}</strong>
+                  </span>
+                  <span>
+                    {state.lang === 'ta' ? 'மொத்த பில்' : 'Total billed'}:{' '}
+                    <strong className="text-on-surface font-semibold">{formatINR(totalBilled)}</strong>
+                  </span>
+                </div>
+              </button>
+            )}
+
             {/* Key Metrics */}
             <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <article className="bg-surface border border-outline rounded-md p-4 flex flex-col gap-1">
+              <article className="card-lift bg-surface border border-outline rounded-md p-4 flex flex-col gap-1">
                 <div className="flex items-center justify-between">
                   <span className="font-label text-label-md font-semibold text-muted">
                     {t.unpaid}
@@ -291,7 +348,7 @@ export function HomeDashboardScreen() {
                 </p>
               </article>
 
-              <article className="bg-surface border border-outline rounded-md p-4 flex flex-col gap-1">
+              <article className="card-lift bg-surface border border-outline rounded-md p-4 flex flex-col gap-1">
                 <div className="flex items-center justify-between">
                   <span className="font-label text-label-md font-semibold text-muted">
                     {t.needsReview}

@@ -1,82 +1,86 @@
+import { useState } from 'react';
 import {
   ArrowRight,
   Camera,
-  CheckCircle2,
   Eye,
   FileSpreadsheet,
   FileText,
-  HardHat,
   Languages,
+  MapPin,
   MessageCircle,
   Smartphone,
 } from 'lucide-react';
+import heroWorksiteImg from '../assets/images/hero_worksite_banner_1798698167662.jpg';
+import siteProofImg from '../assets/images/site_proof_showcase_1798698169639.jpg';
+import cleanBillDeskImg from '../assets/images/clean_bill_desk_1798698168735.jpg';
 import { BrandMark } from '../components/BrandMark';
 import { LanguageToggle } from '../components/LanguageToggle';
-import { HERO_IMAGE_URL } from '../data/seed';
 import { useApp } from '../store';
+
+type ShowcaseStepId = 'scan' | 'gps' | 'export';
 
 const COPY = {
   en: {
     signIn: 'Sign in',
-    badge: 'For JCB, Excavator, Tractor & Lorry Owners',
+    kicker: 'For JCB, Excavator, Tractor & Lorry Owners',
     heroTitle: 'Turn handwritten work notebooks into clear bills.',
     heroSub:
-      'Take a photo of your site notebook or send it on WhatsApp. Check the numbers beside your photo, then download a clean PDF bill or Excel sheet.',
+      'Snap your site notebook, attach optional GPS proof photos, check the numbers cleanly, and share crisp A4 PDF bills or Excel sheets in seconds.',
     ctaStart: 'Start free account',
     ctaDemo: 'Try clickable demo',
-    sampleLabel: 'Example calculation',
-    checked: 'Checked',
-    customer: 'Customer',
-    vehicle: 'Vehicle',
-    total: 'Total',
-    advance: 'Advance',
-    balance: 'Balance due',
-    howTitle: 'How it works',
-    step1Title: '1. Photo or type',
-    step1Desc: 'Snap your notebook page on your phone, send it on WhatsApp, or type rows directly.',
-    step2Title: '2. Check beside photo',
-    step2Desc: 'Doubtful numbers are marked clearly. Nothing counts in your bill until you confirm it.',
-    step3Title: '3. Bill, PDF & Excel',
-    step3Desc: 'App calculates hours, rates, and advances. Share A4 PDF bills or download Excel anytime.',
-    photoCaption: 'Handwritten site notebook page',
-    previewTitle: 'Check every doubtful number beside your photo',
-    previewDesc:
-      'AI marks anything unclear as "Please check" and shows what was written in the notebook. Nothing is added to your bill until you confirm it.',
+    howTitle: 'See how it works',
+    howSub: 'Choose a step below to preview each stage of your billing flow.',
+    step1Title: '01. Scan notebook photo',
+    step1Desc:
+      'Take a photo of your handwritten page or upload it directly. Unclear digits are marked for your quick check before anything enters a bill.',
+    step1Caption: 'Handwritten site notebook page turned into editable rows',
+    step2Title: '02. Site photo & GPS proof',
+    step2Desc:
+      'Optionally attach work photos with latitude, longitude, altitude, and auto-detected village or site name — shown only inside the A4 PDF bill.',
+    step2Caption: 'Optional proof photo with coordinates and Google Maps link',
+    step3Title: '03. Clean A4 PDF & Excel',
+    step3Desc:
+      'Download branded A4 PDF invoices with custom fields and payment history, print summary sheets, or export to Excel (.xlsx) anytime.',
+    step3Caption: 'Print-ready A4 PDF bills and organized Excel exports',
+    openDemo: 'Open live demo',
+    featTitle: 'Built for everyday field & shop work',
     feat1: 'Works on 360 px Android phones',
-    feat2: 'Send photos via WhatsApp',
+    feat2: 'Share bills on WhatsApp',
     feat3: 'English & தமிழ் interface',
     feat4: 'A4 PDF bills & Excel (.xlsx)',
+    readyTitle: 'Ready to simplify your daily billing?',
+    readySub: 'Start free with your email OTP or Google account, or explore the demo right now.',
   },
   ta: {
     signIn: 'உள்நுழைக',
-    badge: 'JCB, எக்ஸ்கவேட்டர், டிராக்டர் & லாரி உரிமையாளர்களுக்கு',
+    kicker: 'JCB, எக்ஸ்கவேட்டர், டிராக்டர் & லாரி உரிமையாளர்களுக்கு',
     heroTitle: 'கையெழுத்து வேலை நோட்டுகளை தெளிவான பில்களாக மாற்றுங்கள்.',
     heroSub:
-      'உங்கள் வேலை நோட்டைப் படம் எடுக்கவும் அல்லது வாட்ஸ்அப்பில் அனுப்பவும். படத்தின் அருகே எண்களைச் சரிபார்த்து, PDF பில் அல்லது எக்செல் பதிவிறக்கவும்.',
+      'உங்கள் வேலை நோட்டைப் படம் எடுக்கவும், விருப்பத்திற்கு ஏற்ப GPS ஆதாரப் படங்களை இணைக்கவும், எண்களைச் சரிபார்த்து தெளிவான A4 PDF பில் அல்லது எக்செல் பெறவும்.',
     ctaStart: 'இலவச கணக்கைத் தொடங்கவும்',
     ctaDemo: 'டெமோ பார்க்கவும்',
-    sampleLabel: 'மாதிரி கணக்கீடு',
-    checked: 'சரிபார்க்கப்பட்டது',
-    customer: 'வாடிக்கையாளர்',
-    vehicle: 'வாகனம்',
-    total: 'மொத்தம்',
-    advance: 'முன்பணம்',
-    balance: 'மீதித் தொகை',
     howTitle: 'செயல்படும் விதம்',
-    step1Title: '1. படம் அல்லது தட்டச்சு',
-    step1Desc: 'நோட்டுப் பக்கத்தைப் படம் எடுக்கவும், வாட்ஸ்அப்பில் அனுப்பவும் அல்லது நேரடியாகத் தட்டச்சு செய்யவும்.',
-    step2Title: '2. படத்தின் அருகே சரிபார்க்கவும்',
-    step2Desc: 'சந்தேகமான எண்கள் குறிக்கப்படும். நீங்கள் உறுதிப்படுத்தும் வரை பில்லில் சேராது.',
-    step3Title: '3. பில், PDF & எக்செல்',
-    step3Desc: 'மணிநேரம், கட்டணம் மற்றும் முன்பணத்தைக் கணக்கிட்டு A4 PDF பில் அல்லது எக்செல் தருகிறது.',
-    photoCaption: 'கையெழுத்து வேலை நோட்டுப் பக்கம்',
-    previewTitle: 'சந்தேகமான எண்களைப் படத்தின் அருகே சரிபார்க்கவும்',
-    previewDesc:
-      'தெளிவற்ற எண்களை AI "சரிபார்க்கவும்" எனக் குறிக்கும். நீங்கள் உறுதிப்படுத்தும் வரை பில்லில் சேராது.',
+    howSub: 'ஒவ்வொரு நிலையையும் பார்க்க கீழே உள்ள விருப்பத்தைத் தேர்வு செய்யுங்கள்.',
+    step1Title: '01. நோட்டுப் படம் ஸ்கேன்',
+    step1Desc:
+      'கையெழுத்துப் பக்கத்தைப் படம் எடுக்கவும். தெளிவற்ற எண்கள் குறிக்கப்படும்; நீங்கள் உறுதிப்படுத்தும் வரை பில்லில் சேராது.',
+    step1Caption: 'கையெழுத்து வேலை நோட்டு வரிகள் உடனே பில்லில் மாறும்',
+    step2Title: '02. வேலைப் படம் & GPS ஆதாரம்',
+    step2Desc:
+      'விருப்பத்திற்கு ஏற்ப அட்சரேகை, தீர்க்கரேகை, உயரம் மற்றும் கிராமப் பெயருடன் படத்தை இணைக்கலாம் — A4 PDF பில்லில் மட்டுமே காட்டும்.',
+    step2Caption: 'இருப்பிட விவரம் மற்றும் Google Maps இணைப்புடன் கூடிய ஆதாரம்',
+    step3Title: '03. தெளிவான A4 PDF & எக்செல்',
+    step3Desc:
+      'உங்கள் நிறுவனப் பெயர் மற்றும் லோகோவுடன் A4 PDF பில், சுருக்க அறிக்கை மற்றும் எக்செல் (.xlsx) எப்போது வேண்டுமானாலும் பதிவிறக்கலாம்.',
+    step3Caption: 'அச்சிடத் தயாரான A4 PDF பில்கள் மற்றும் எக்செல் கோப்புகள்',
+    openDemo: 'டெமோ திறக்கவும்',
+    featTitle: 'தினசரி வேலை மற்றும் கடை பயன்பாட்டிற்கு ஏற்றது',
     feat1: 'சிறிய ஆண்ட்ராய்டு போன்களிலும் இயங்கும்',
-    feat2: 'வாட்ஸ்அப் வழியாகப் படம் அனுப்பலாம்',
+    feat2: 'வாட்ஸ்அப் வழியாகப் பகிரலாம்',
     feat3: 'ஆங்கிலம் & தமிழ் இடைமுகம்',
     feat4: 'A4 PDF பில் & எக்செல் (.xlsx)',
+    readyTitle: 'உங்கள் தினசரி பில்லிங்கை எளிதாக்க தயாரா?',
+    readySub: 'மின்னஞ்சல் OTP அல்லது Google கணக்கில் இலவசமாகத் தொடங்கவும்.',
   },
 };
 
@@ -84,15 +88,57 @@ export function LandingScreen() {
   const { state, navigate } = useApp();
   const t = COPY[state.lang];
 
+  const [activeStep, setActiveStep] = useState<ShowcaseStepId>('scan');
+
+  const steps: {
+    id: ShowcaseStepId;
+    title: string;
+    desc: string;
+    caption: string;
+    image: string;
+    alt: string;
+    icon: typeof Camera;
+  }[] = [
+    {
+      id: 'scan',
+      title: t.step1Title,
+      desc: t.step1Desc,
+      caption: t.step1Caption,
+      image: cleanBillDeskImg,
+      alt: 'Open contractor work notebook beside calculator and clean A4 bill',
+      icon: Camera,
+    },
+    {
+      id: 'gps',
+      title: t.step2Title,
+      desc: t.step2Desc,
+      caption: t.step2Caption,
+      image: siteProofImg,
+      alt: 'Contractor capturing a worksite progress photo on a smartphone',
+      icon: MapPin,
+    },
+    {
+      id: 'export',
+      title: t.step3Title,
+      desc: t.step3Desc,
+      caption: t.step3Caption,
+      image: heroWorksiteImg,
+      alt: 'Yellow JCB excavator working at a sunlit South Indian construction site',
+      icon: FileSpreadsheet,
+    },
+  ];
+
+  const currentStep = steps.find((s) => s.id === activeStep) ?? steps[0];
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-on-background">
       {/* Top Navigation */}
-      <header className="bg-surface border-b border-outline sticky top-0 z-30">
+      <header className="bg-surface/95 backdrop-blur-sm border-b border-outline sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 min-h-[72px] flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => navigate('landing')}
-            className="flex items-center gap-2 rounded whitespace-nowrap shrink-0 cursor-pointer"
+            className="flex items-center gap-2.5 rounded whitespace-nowrap shrink-0 cursor-pointer"
           >
             <BrandMark size="lg" />
             <span className="font-headline text-title-lg font-bold text-primary tracking-tight">
@@ -100,12 +146,12 @@ export function LandingScreen() {
             </span>
           </button>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <LanguageToggle />
             <button
               type="button"
               onClick={() => navigate('auth')}
-              className="inline-flex items-center justify-center min-h-[44px] sm:min-h-[48px] px-4 sm:px-5 rounded bg-primary text-on-primary font-label text-label-lg font-semibold hover:opacity-95 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[44px] sm:min-h-[46px] px-4 sm:px-5 rounded-md bg-primary text-on-primary font-label text-label-md font-semibold hover:opacity-95 whitespace-nowrap shrink-0 cursor-pointer"
             >
               {t.signIn}
             </button>
@@ -114,20 +160,26 @@ export function LandingScreen() {
       </header>
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="bg-surface border-b border-outline">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 flex flex-col gap-5">
-              <div className="inline-flex items-center gap-2 self-start text-label-md font-semibold text-primary">
-                <HardHat className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{t.badge}</span>
-              </div>
+        {/* Hero Section with Bespoke Golden-Hour Photography */}
+        <section className="relative overflow-hidden bg-primary text-white border-b border-outline">
+          <img
+            src={heroWorksiteImg}
+            alt="Yellow JCB excavator working at a sunlit South Indian worksite"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0d2847]/95 via-[#12355B]/75 to-[#12355B]/25" />
 
-              <h1 className="font-headline text-display-lg-mobile sm:text-display-lg font-bold text-on-surface [text-wrap:balance]">
+          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-22 lg:py-28">
+            <div className="max-w-2xl flex flex-col gap-5 fade-up">
+              <p className="text-label-md font-semibold text-amber tracking-wide">
+                {t.kicker}
+              </p>
+
+              <h1 className="font-headline text-display-lg-mobile sm:text-[2.75rem] sm:leading-[1.12] font-bold text-white [text-wrap:balance]">
                 {t.heroTitle}
               </h1>
 
-              <p className="text-body-lg text-muted max-w-prose">
+              <p className="text-body-lg text-white/85 max-w-prose">
                 {t.heroSub}
               </p>
 
@@ -135,178 +187,166 @@ export function LandingScreen() {
                 <button
                   type="button"
                   onClick={() => navigate('auth')}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg font-semibold hover:opacity-95 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-3 rounded-md bg-amber text-on-amber font-label text-label-lg font-semibold hover:brightness-105 whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
                 >
-                  <ArrowRight className="w-5 h-5" aria-hidden="true" />
                   <span>{t.ctaStart}</span>
+                  <ArrowRight className="w-5 h-5" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('home')}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded bg-amber text-on-amber font-label text-label-lg font-semibold hover:opacity-95 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-3 rounded-md bg-white/15 border border-white/30 text-white font-label text-label-lg font-semibold hover:bg-white/25 whitespace-nowrap shrink-0 cursor-pointer backdrop-blur-xs"
                 >
                   <Eye className="w-5 h-5" aria-hidden="true" />
                   <span>{t.ctaDemo}</span>
                 </button>
               </div>
             </div>
+          </div>
+        </section>
 
-            {/* Clean Bill Format Preview (No pre-filled demo data) */}
-            <div className="lg:col-span-5 bg-surface-container-low border border-outline rounded-md p-6 flex flex-col gap-4">
-              <div className="flex items-center justify-between border-b border-outline pb-3 gap-2">
-                <div>
-                  <p className="font-label text-label-md font-semibold text-muted">{t.sampleLabel}</p>
-                  <p className="font-title text-title-lg font-semibold text-on-surface">
-                    {state.lang === 'ta' ? 'உங்கள் நிறுவனத்தின் பெயர்' : 'Your business name'}
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-label-md font-semibold text-on-success-container bg-success-container px-3 py-1 rounded-full shrink-0">
-                  <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                  <span>{t.checked}</span>
-                </span>
-              </div>
+        {/* Interactive 3-Step Workflow Explorer */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+          <div className="flex flex-col gap-2 mb-8">
+            <h2 className="font-headline text-headline-lg font-bold text-on-surface [text-wrap:balance]">
+              {t.howTitle}
+            </h2>
+            <p className="text-body-md text-muted max-w-prose">{t.howSub}</p>
+          </div>
 
-              <div className="flex flex-col gap-2 text-body-md">
-                <div className="flex justify-between gap-2">
-                  <span className="text-muted">{t.customer}</span>
-                  <span className="text-muted text-right">—</span>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-muted">{t.vehicle}</span>
-                  <span className="text-muted text-right">—</span>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-muted">DD-MM-YYYY</span>
-                  <span className="text-muted text-right">Hours × Rate</span>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-muted">DD-MM-YYYY</span>
-                  <span className="text-muted text-right">Trips / Days × Rate</span>
-                </div>
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Step Selector List */}
+            <div className="lg:col-span-5 flex flex-col divide-y divide-outline border-y border-outline">
+              {steps.map((step) => {
+                const Icon = step.icon;
+                const active = step.id === activeStep;
+                return (
+                  <button
+                    key={step.id}
+                    type="button"
+                    onClick={() => setActiveStep(step.id)}
+                    className={`text-left py-5 px-4 transition-colors cursor-pointer flex items-start gap-4 ${
+                      active
+                        ? 'bg-primary-container/60'
+                        : 'bg-transparent hover:bg-surface-container-low'
+                    }`}
+                  >
+                    <div
+                      className={`w-10 h-10 rounded-md flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                        active
+                          ? 'bg-primary text-on-primary'
+                          : 'bg-surface-container text-primary'
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0 flex flex-col gap-1">
+                      <h3
+                        className={`font-title text-title-lg font-semibold ${
+                          active ? 'text-primary' : 'text-on-surface'
+                        }`}
+                      >
+                        {step.title}
+                      </h3>
+                      <p className="text-body-md text-muted">{step.desc}</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
 
-              <div className="bg-surface border border-outline rounded p-4 flex flex-col gap-1.5">
-                <div className="flex justify-between text-body-md">
-                  <span className="text-muted">{t.total}</span>
-                  <span className="font-title text-title-md font-semibold text-muted tabular-nums">
-                    ₹0
-                  </span>
+            {/* Active Step Visual Preview */}
+            <div className="lg:col-span-7">
+              <div
+                key={currentStep.id}
+                className="fade-up bg-surface border border-outline rounded-lg overflow-hidden shadow-sm"
+              >
+                <div className="aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-surface-container">
+                  <img
+                    src={currentStep.image}
+                    alt={currentStep.alt}
+                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                  />
                 </div>
-                <div className="flex justify-between text-body-md">
-                  <span className="text-muted">{t.advance}</span>
-                  <span className="text-muted tabular-nums">- ₹0</span>
-                </div>
-                <div className="flex justify-between border-t border-outline pt-2 mt-1">
-                  <span className="font-title text-title-lg font-semibold text-primary">
-                    {t.balance}
-                  </span>
-                  <span className="font-headline text-headline-md font-bold text-primary tabular-nums">
-                    ₹0
-                  </span>
+                <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-outline">
+                  <div className="min-w-0">
+                    <p className="font-title text-title-md font-semibold text-on-surface">
+                      {currentStep.title}
+                    </p>
+                    <p className="text-body-md text-muted">{currentStep.caption}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => navigate('home')}
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-md bg-primary text-on-primary font-label text-label-md font-semibold hover:opacity-95 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span>{t.openDemo}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* How it works */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-          <h2 className="font-headline text-headline-md font-bold text-on-surface mb-6">
-            {t.howTitle}
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <article className="bg-surface border border-outline rounded-md p-6 flex flex-col gap-3">
-              <div className="w-12 h-12 rounded bg-amber-container text-on-amber-container flex items-center justify-center shrink-0">
-                <Camera className="w-6 h-6" aria-hidden="true" />
-              </div>
-              <h3 className="font-title text-title-lg font-semibold text-on-surface">
-                {t.step1Title}
-              </h3>
-              <p className="text-body-md text-muted">{t.step1Desc}</p>
-            </article>
-
-            <article className="bg-surface border border-outline rounded-md p-6 flex flex-col gap-3">
-              <div className="w-12 h-12 rounded bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
-                <Eye className="w-6 h-6" aria-hidden="true" />
-              </div>
-              <h3 className="font-title text-title-lg font-semibold text-on-surface">
-                {t.step2Title}
-              </h3>
-              <p className="text-body-md text-muted">{t.step2Desc}</p>
-            </article>
-
-            <article className="bg-surface border border-outline rounded-md p-6 flex flex-col gap-3">
-              <div className="w-12 h-12 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                <FileSpreadsheet className="w-6 h-6" aria-hidden="true" />
-              </div>
-              <h3 className="font-title text-title-lg font-semibold text-on-surface">
-                {t.step3Title}
-              </h3>
-              <p className="text-body-md text-muted">{t.step3Desc}</p>
-            </article>
-          </div>
-        </section>
-
-        {/* Visual Notebook-to-Bill Preview */}
+        {/* Clean Feature Grid & Final CTA */}
         <section className="bg-surface border-t border-outline">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5">
-              <div className="bg-surface-container-low border border-outline rounded-md p-3">
-                <img
-                  src={HERO_IMAGE_URL}
-                  alt="Site supervisor photographing a handwritten work notebook beside a JCB excavator"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-72 object-cover rounded border border-outline bg-surface-container"
-                />
-                <p className="font-label text-label-md font-semibold text-muted mt-2">
-                  {t.photoCaption}
-                </p>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14 flex flex-col gap-10">
+            <div>
+              <h2 className="font-headline text-headline-md font-bold text-on-surface mb-6">
+                {t.featTitle}
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  { icon: Smartphone, label: t.feat1 },
+                  { icon: MessageCircle, label: t.feat2 },
+                  { icon: Languages, label: t.feat3 },
+                  { icon: FileText, label: t.feat4 },
+                ].map(({ icon: Icon, label }) => (
+                  <div
+                    key={label}
+                    className="card-lift bg-surface-container-low border border-outline rounded-md p-4 flex items-center gap-3"
+                  >
+                    <div className="w-10 h-10 rounded-md bg-surface border border-outline flex items-center justify-center text-primary shrink-0">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <span className="font-label text-label-md font-semibold text-on-surface">
+                      {label}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="lg:col-span-7 flex flex-col gap-4">
-              <h2 className="font-headline text-headline-md font-bold text-on-surface">
-                {t.previewTitle}
-              </h2>
-              <p className="text-body-md text-muted max-w-prose">{t.previewDesc}</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <div className="bg-surface-container-low border border-outline rounded p-3 flex items-center gap-3">
-                  <Smartphone className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
-                  <span className="font-label text-label-md font-semibold text-on-surface">
-                    {t.feat1}
-                  </span>
-                </div>
-                <div className="bg-surface-container-low border border-outline rounded p-3 flex items-center gap-3">
-                  <MessageCircle className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
-                  <span className="font-label text-label-md font-semibold text-on-surface">
-                    {t.feat2}
-                  </span>
-                </div>
-                <div className="bg-surface-container-low border border-outline rounded p-3 flex items-center gap-3">
-                  <Languages className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
-                  <span className="font-label text-label-md font-semibold text-on-surface">
-                    {t.feat3}
-                  </span>
-                </div>
-                <div className="bg-surface-container-low border border-outline rounded p-3 flex items-center gap-3">
-                  <FileText className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
-                  <span className="font-label text-label-md font-semibold text-on-surface">
-                    {t.feat4}
-                  </span>
-                </div>
+            <div className="border-t border-outline pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex flex-col gap-1">
+                <h3 className="font-title text-title-lg font-bold text-on-surface">
+                  {t.readyTitle}
+                </h3>
+                <p className="text-body-md text-muted">{t.readySub}</p>
+              </div>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => navigate('auth')}
+                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-md bg-primary text-on-primary font-label text-label-md font-semibold hover:opacity-95 whitespace-nowrap cursor-pointer"
+                >
+                  <span>{t.ctaStart}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="bg-surface border-t border-outline py-6">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-body-md text-muted">
+      <footer className="bg-background border-t border-outline py-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-label-md text-muted">
           <div className="flex items-center gap-2">
             <BrandMark size="sm" />
-            <span>Bill Easierzz • English &amp; தமிழ்</span>
+            <span>Bill Easierzz · English &amp; தமிழ்</span>
           </div>
-          <span>DD-MM-YYYY • ₹ Indian Rupees • India Time (IST)</span>
+          <span>DD-MM-YYYY · ₹ Indian Rupees · India Time (IST)</span>
         </div>
       </footer>
     </div>
